@@ -5,7 +5,7 @@ from dotenv import dotenv_values
 from collections import defaultdict
 import typing_extensions as typing
 
-# reading in secrets 
+# reading in secret openAI key to instantiate client
 secrets = dotenv_values(".env")
 api_key = secrets['OPENAI_KEY']
 
@@ -13,6 +13,24 @@ client = OpenAI(
     api_key=api_key    
 )
 
+"""
+Gets a JSON response from OpenAI client from the provided model_name using the given prompt.
+The response may change based on the given temperature. Returns an empty string in the response
+output if repeatedly failed to get a proper JSON-format response from the client.
+
+Input:
+- client: OpenAI client to send prompts and retrieve responses
+- model_name: name of the model being used (e.g., gpt-4o)
+- prompt: prompt being sent; expects the full structured dictionary (e.g., system and user)
+- temperature: 0-2 range, where 0 is deterministic and 2 is more random. Ideal is 0.2 
+based on LLM literature
+
+Output:
+- response: full generated response. empty string if failed to get proper JSON response
+- num_tokens: Number of total tokens used for cost tracking purposes
+- num_completion_tokens: Number of output tokens used for cost tracking purposes
+- num_prompt_tokens: Number of input tokens used for cost tracking purposes
+"""
 def get_response(client, model_name, prompt, temperature):
     ct, num_tokens, num_completion_tokens, num_prompt_tokens = 0, 0, 0, 0
     response = ""
@@ -49,5 +67,4 @@ def get_response(client, model_name, prompt, temperature):
             print(e)
             print(prompt)
             continue
-            #logging.error(traceback.format_exc())
     return response, num_tokens, num_completion_tokens, num_prompt_tokens
