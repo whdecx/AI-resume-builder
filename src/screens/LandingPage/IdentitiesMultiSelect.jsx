@@ -29,13 +29,22 @@ export function IdentitiesMultiSelect() {
           .filter((idObj) => selectedValues.includes(idObj.value))
           .map((idObj) => idObj.label)
           .join(", ")
-      : "Select identities";
+      : "Choose";
 
   return (
     <Popover.Root>
       <Popover.Trigger asChild>
-        <Button variant="outline" className="w-full justify-between">
-          {displayText}
+        <Button
+            variant="outline"
+            className="
+                w-full
+                justify-between
+                overflow-hidden
+                text-ellipsis
+                whitespace-nowrap
+            "
+            >
+            {displayText}
         </Button>
       </Popover.Trigger>
       <Popover.Portal>
