@@ -1,5 +1,5 @@
 import { UploadIcon } from "lucide-react";
-import React from "react";
+import React, { useState } from "react";
 import { Button } from "../../components/ui/button";
 import {
   Card,
@@ -16,8 +16,23 @@ import {
   SelectValue,
 } from "../../components/ui/select";
 import { Textarea } from "../../components/ui/textarea";
+import { IdentitiesMultiSelect } from "./IdentitiesMultiSelect";
 
 export const LandingPage = () => {
+  const [selectedFile, setSelectedFile] = useState(null);
+
+  const handleFileChange = (event) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      setSelectedFile(file);
+      console.log("File selected:", file.name);
+    }
+  };
+
+  const handleUploadClick = () => {
+    document.getElementById("resumeUploadInput")?.click();
+  };
+
   return (
     <div className="bg-white flex flex-row justify-center w-full">
       <div className="bg-white w-full max-w-[1280px] py-9 px-4 relative">
@@ -36,11 +51,13 @@ export const LandingPage = () => {
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Left side: Resume Upload and Job Description */}
           <div className="space-y-6">
+            {/* Resume Upload Card */}
             <Card>
               <CardHeader>
                 <CardTitle className="text-2xl tracking-[-0.48px]">
-                  Resume Upload
+                  Resume test
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -49,10 +66,28 @@ export const LandingPage = () => {
                   <p className="font-heading text-center mb-2">
                     Upload your resume file here
                   </p>
-                  <p className="text-[15px] font-semibold">
+                  <p className="text-[15px] font-semibold mb-2">
                     English resumes in PDF and Word Docs. Max 2MB file in size.
                   </p>
+
+                  <input
+                    id="resumeUploadInput"
+                    type="file"
+                    accept=".pdf,.doc,.docx"
+                    className="hidden"
+                    onChange={handleFileChange}
+                  />
+
+                  <Button variant="outline" onClick={handleUploadClick}>
+                    Choose File
+                  </Button>
                 </div>
+
+                {selectedFile && (
+                  <p className="mt-2 text-sm text-gray-600">
+                    Selected file: {selectedFile.name}
+                  </p>
+                )}
               </CardContent>
             </Card>
 
@@ -80,25 +115,18 @@ export const LandingPage = () => {
             </p>
 
             <div className="grid grid-cols-2 gap-4">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Identities</CardTitle>
-                  <CardDescription>
-                    Indicate any types of identities that you want us to focus
-                    on.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Select>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Choose" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="option">Choose</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </CardContent>
-              </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Identities</CardTitle>
+                <CardDescription>
+                  Indicate any types of identities that you want us to focus on.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {/* Instead of <Select>, we use our new multi-select */}
+                <IdentitiesMultiSelect />
+              </CardContent>
+            </Card>
 
               <Card>
                 <CardHeader>
