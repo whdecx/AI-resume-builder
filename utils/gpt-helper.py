@@ -4,14 +4,36 @@ from openai import OpenAI
 from dotenv import dotenv_values
 from collections import defaultdict
 import typing_extensions as typing
+import prompts
 
-# reading in secret openAI key to instantiate client
-secrets = dotenv_values(".env")
-api_key = secrets['OPENAI_KEY']
+"""
+Constructs a prompt for GPT-4o to provide resume feedback based on user inputs.
 
-client = OpenAI(
-    api_key=api_key    
-)
+Input:
+- resume_content_text (str): The text content of the user's resume
+- job_description_text (str): The text of the job description
+- identity_preference (str): The identity categories the user wants feedback on
+- feedback_type_preference (str): Whether to highlight or minimize identity elements
+- additional_information (str, optional): Any additional context provided by the user
+
+Output:
+- str: A formatted prompt for the AI model
+"""
+def construct_prompt(resume_content_text, job_description_text, identity_preference, feedback_type_preference, additional_information=None):
+    # Format the prompt with the provided inputs
+    formatted_prompt = prompts.prompt.format(
+        job_description=job_description_text,
+        identities=identity_preference,
+        feedback_approach=feedback_type_preference,
+        additional_info=additional_information if additional_information else "No additional information provided.",
+        resume_content=resume_content_text
+    )
+    
+    # Return the messages in GPT-4o compatible format
+    return [
+            {"role": "system", "content": system_message},
+            {"role": "user", "content": formatted_user_message}
+           ]
 
 """
 Gets a JSON response from OpenAI client from the provided model_name using the given prompt.
