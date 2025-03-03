@@ -11,8 +11,11 @@ import {
 import { Textarea } from "../../components/ui/textarea";
 import { IdentitiesMultiSelect } from "./IdentitiesMultiSelect";
 import { FeedbackMultiSelect } from "./FeedbackMultiSelect";
+import { useNavigate } from 'react-router-dom';
+
 
 export const LandingPage = () => {
+  const navigate = useNavigate();
   const [selectedFile, setSelectedFile] = useState(null);
 
   const handleFileChange = (event) => {
@@ -25,6 +28,10 @@ export const LandingPage = () => {
 
   const handleUploadClick = () => {
     document.getElementById("resumeUploadInput")?.click();
+  };
+
+  const handleEvaluateClick = () => {
+    navigate('/generation');
   };
 
   return (
@@ -150,7 +157,7 @@ export const LandingPage = () => {
         </div>
 
         <div className="flex justify-center mt-12">
-          <Button className="bg-[#5ba4a4] hover:bg-[#4a9393] text-white font-bold text-xl px-8 py-4">
+          <Button className="bg-[#5ba4a4] hover:bg-[#4a9393] text-white font-bold text-xl px-8 py-4" onClick={handleEvaluateClick}>
             Evaluate My Resume
           </Button>
         </div>
