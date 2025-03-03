@@ -7,6 +7,25 @@ import typing_extensions as typing
 import prompts
 
 """
+Instantiates and returns the OpenAI client using the API key within the ./utils/.env file.
+
+Input:
+- env_path: Path of the .env file, which should be in the ./utils/.env file
+"""
+def instantiate_openai_client(env_path):
+    # Load environment variables
+    load_dotenv(dotenv_path=env_path)
+
+    # Get API key from environment variables
+    OPENAI_API_KEY = os.getenv("OPENAI_KEY")
+    if not OPENAI_API_KEY:
+        logger.error("OpenAI API key not found. Please set the OPENAI_API_KEY environment variable in a .env file within the utils directory.")
+
+    # instantiating client
+    client = OpenAI(api_key=OPENAI_API_KEY)
+    return client
+
+"""
 Constructs a prompt for GPT-4o to provide resume feedback based on user inputs.
 
 Input:
@@ -89,4 +108,5 @@ def get_response(client, model_name, prompt, temperature):
             print(e)
             print(prompt)
             continue
+    response = None
     return response, num_tokens, num_completion_tokens, num_prompt_tokens

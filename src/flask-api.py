@@ -1,4 +1,5 @@
 import os
+import sys
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import requests
@@ -6,6 +7,10 @@ import logging
 import json
 from dotenv import load_dotenv
 from openai import OpenAI
+
+# importing the library functions from the utils directory
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from utils import FileParser, GPTHelper
 
 # starting the application
 app = Flask(__name__)
@@ -15,28 +20,16 @@ CORS(app)  # Enable CORS for all routes
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-"""
-Instantiates and returns the OpenAI client using the API key within the /utils/.env file.
-"""
-def instantiate_openai_client():
-    # Load environment variables
-    load_dotenv(dotenv_path='../utils/.env')
-
-    # Get API key from environment variables
-    OPENAI_API_KEY = os.getenv("OPENAI_KEY")
-    if not OPENAI_API_KEY:
-        logger.error("OpenAI API key not found. Please set the OPENAI_API_KEY environment variable in a .env file within the utils directory.")
-
-    # instantiating client
-    client = OpenAI(api_key=OPENAI_API_KEY)
-    return client
+# instantiate the global OpenAI client
+client = GPTHelper.instantiate_openai_client('../utils/.env')
 
 """
-API endpoint to process resume feedback requests.
+Flask API endpoint to generate LLM feedback based on client inputs. Returns a JSON output containing
+the feedback, while extensively checking for error.
 
 Expected JSON payload:
 {
-    "resume_content": "...",
+    "resume_file_name": "...", <- MAKE SURE IT IS JUST FILE NAME AND IS STORED IN /samples-resumes
     "job_description": "...",
     "identity_preference": "...",
     "feedback_type_preference": "...",
@@ -45,18 +38,43 @@ Expected JSON payload:
 """
 @app.route('/api/feedback', methods=['POST'])
 def get_resume_feedback():
-    data = request.json
-    job_description = data.get("job_description", "")
-    resume = data.get("resume", "")
-    identities = data.get("identities", "")
-    feedback_approach = data.get("feedback_approach", "general")
+    try:    # try and catch any exceptions that arise when processing requests
+        data = request.json
+        
+        # Validate required input fields
+        required_fields = ['resume_file_name', 'job_description', 'identity_preference', 'feedback_type_preference']
+        for field in required_fields:
+            if field not in data or not data[field]:
+                return jsonify({"error": f"Missing required field: {field}"}), 400
 
-    
+        # Extract the text from the uploaded resume file, which should be saved ./sample-resumes directory 
+        RESUME_FILE_DIRECTORY = os.path.join(os.path.dirname(os.getcwd()), 'sample-resumes') + os.sep + data['resume_file_name']
+        resume_content_text = FileParser.extract_text_generic(RESUME_FILE_DIRECTORY)
 
+        # Construct the prompt
+        prompt = GPTHelper.construct_prompt(
+            resume_content_text,
+            data['job_description'],
+            data['identity_preference'],
+            data['feedback_type_preference'],
+            data.get('additional_information')  # This field is optional; None if not existent
+        )
 
+        # Feeding in the prompt to GPT-4o under temperature of 0.2
+        model_name = 'gpt-4o'
+        temp = 0.2
+        api_response, num_tokens, num_completion_tokens, num_prompt_tokens = get_response(client, model_name, prompt, temp)
+        
+        # Extract and return the response content (JSON FORMAT)
+        if "choices" in api_response and len(api_response["choices"]) > 0:
+            feedback = api_response["choices"][0]["message"]["content"]
+            return jsonify({"feedback": feedback})
+        else:
+            return jsonify({"error": "No feedback generated due to API error"}), 500
+
+     except Exception as e:
+        logger.exception("Error processing request")
+        return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
     app.run(debug=True)
-
-# parse resume in pdf, get all other text input, build prompt, input to GPT-4o
-# 
