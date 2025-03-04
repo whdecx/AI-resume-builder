@@ -16,12 +16,17 @@ import { useNavigate } from 'react-router-dom';
 
 export const LandingPage = () => {
   const navigate = useNavigate();
+  // Various state variables
   const [selectedFile, setSelectedFile] = useState(null);
+  const [selectedIdentities, setSelectedIdentities] = useState([]);
+  const [selectedFeedbackTypes, setSelectedFeedbackTypes] = useState([]);
+  const [jobDescription, setJobDescription] = useState('');
+  const [additionalInfo, setAdditionalInfo] = useState('');
 
   const handleFileChange = (event) => {
     const file = event.target.files?.[0];
     if (file) {
-      setSelectedFile(file);
+      setSelectedFile(file.name);
       console.log("File selected:", file.name);
     }
   };
@@ -31,7 +36,16 @@ export const LandingPage = () => {
   };
 
   const handleEvaluateClick = () => {
-    navigate('/generation');
+    // Collect all the data before navigation
+    const userData = {
+      resume_file_name: selectedFile,
+      job_description: jobDescription,
+      identity_preference: selectedIdentities,
+      feedback_type_preference: selectedFeedbackTypes,
+      additional_information: additionalInfo
+    };
+    console.log('Collected user data:', userData);
+    navigate('/generation', { state: userData });
   };
 
   return (
@@ -108,7 +122,9 @@ export const LandingPage = () => {
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <IdentitiesMultiSelect />
+                    <IdentitiesMultiSelect 
+                      onChange={setSelectedIdentities}
+                    />
                   </CardContent>
                 </Card>
 
@@ -120,7 +136,9 @@ export const LandingPage = () => {
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <FeedbackMultiSelect />
+                    <FeedbackMultiSelect 
+                      onChange={setSelectedFeedbackTypes}
+                    />
                   </CardContent>
                 </Card>
               </div>
@@ -134,10 +152,12 @@ export const LandingPage = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <Textarea
-                className="min-h-[150px]"
-                placeholder="Copy-and-paste the job description here."
-              />
+            <Textarea
+              className="min-h-[150px]"
+              placeholder="Copy-and-paste the job description here."
+              value={jobDescription}
+              onChange={(e) => setJobDescription(e.target.value)}
+            />
             </CardContent>
           </Card>
 
@@ -148,10 +168,12 @@ export const LandingPage = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <Textarea
-                className="min-h-[150px]"
-                placeholder="Anything specific that you would like us to know, including but not limited to certain identities, tailoring to specific company, and evaluating for a specific identity biases."
-                />
+            <Textarea
+              className="min-h-[150px]"
+              placeholder="Anything specific that you would like us to know..."
+              value={additionalInfo}
+              onChange={(e) => setAdditionalInfo(e.target.value)}
+            />
             </CardContent>
           </Card>
         </div>

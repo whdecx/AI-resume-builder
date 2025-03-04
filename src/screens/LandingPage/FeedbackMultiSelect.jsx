@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "lucide-react";
@@ -12,15 +12,20 @@ const allFeedback = [
   { label: "Strengthen Interpersonal Skills", value: "interpersonal" },
 ];
 
-export function FeedbackMultiSelect() {
+export function FeedbackMultiSelect({ onChange }) {
   const [selectedValues, setSelectedValues] = useState([]);
 
   const handleToggle = (value) => {
-    setSelectedValues((prev) =>
-      prev.includes(value)
-        ? prev.filter((item) => item !== value)
-        : [...prev, value],
-    );
+    const newValues = selectedValues.includes(value)
+      ? selectedValues.filter((item) => item !== value)
+      : [...selectedValues, value];
+    
+    setSelectedValues(newValues);
+    
+    // Pass the selected values back to the parent component
+    if (onChange) {
+      onChange(newValues);
+    }
   };
 
   const displayText =
