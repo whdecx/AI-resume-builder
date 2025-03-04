@@ -26,8 +26,8 @@ export const LandingPage = () => {
   const handleFileChange = (event) => {
     const file = event.target.files?.[0];
     if (file) {
-      setSelectedFile(file.name);
-      console.log("File selected:", file.name);
+      setSelectedFile(file);
+      console.log("File selected:", file);
     }
   };
 
@@ -38,13 +38,14 @@ export const LandingPage = () => {
   const handleEvaluateClick = () => {
     // Collect all the data before navigation
     const userData = {
-      resume_file_name: selectedFile,
+      resume_file_name: selectedFile.name,
       job_description: jobDescription,
       identity_preference: selectedIdentities,
       feedback_type_preference: selectedFeedbackTypes,
       additional_information: additionalInfo
     };
     console.log('Collected user data:', userData);
+    // TODO: "Send" file so it is available to the back end.
     navigate('/generation', { state: userData });
   };
 
@@ -170,7 +171,7 @@ export const LandingPage = () => {
             <CardContent>
             <Textarea
               className="min-h-[150px]"
-              placeholder="Anything specific that you would like us to know..."
+              placeholder="Anything specific that you would like us to know, including but not limited to certain identities, tailoring to specific company, and evaluating for a specific identity biases."
               value={additionalInfo}
               onChange={(e) => setAdditionalInfo(e.target.value)}
             />
