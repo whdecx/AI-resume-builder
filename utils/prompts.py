@@ -34,9 +34,11 @@ Below is additional information provided by the candidate. Make sure to take int
 ***RESUME CONTENT TO EVALUATE ENDS HERE***
 
 Instructions:
-1. Be clear and structured in your feedback.
+1. Be clear and structured in your feedback. 
 2. Provide examples or alternative wording where applicable.
 3. Ensure recommendations align with the candidate’s goals regarding identity representation.
+
+MAKE SURE TO USE THE FOLLOWING SECTIONS IN YOUR OUTPUT. 
 
 Now, evaluate the resume, provide constructive feedback, and contribute actionable recommendations.
 """

@@ -7,10 +7,11 @@ import logging
 import json
 from dotenv import load_dotenv
 from openai import OpenAI
+import os
 
 # importing the library functions from the utils directory
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from utils import FileParser, GPTHelper
+from utils import FileParser, GPTHelper, prompts
 
 # starting the application
 app = Flask(__name__)
@@ -22,6 +23,9 @@ logger = logging.getLogger(__name__)
 
 # instantiate the global OpenAI client
 client = GPTHelper.instantiate_openai_client('../utils/.env')
+
+# output directory
+OUTPUT_DIR  = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "llm-output")) + os.sep
 
 """
 Flask API endpoint to generate LLM feedback based on client inputs. Returns a JSON output containing
@@ -63,18 +67,19 @@ def get_resume_feedback():
         # Feeding in the prompt to GPT-4o under temperature of 0.2
         model_name = 'gpt-4o'
         temp = 0.2
-        api_response, num_tokens, num_completion_tokens, num_prompt_tokens = get_response(client, model_name, prompt, temp)
-        
-        # Extract and return the response content (JSON FORMAT)
-        if "choices" in api_response and len(api_response["choices"]) > 0:
-            feedback = api_response["choices"][0]["message"]["content"]
-            return jsonify({"feedback": feedback})
-        else:
-            return jsonify({"error": "No feedback generated due to API error"}), 500
 
-     except Exception as e:
+        api_response, num_tokens, num_completion_tokens, num_prompt_tokens = GPTHelper.get_response(client, model_name, prompt, temp)
+
+        #output_filename = "llm-output-" + data['resume_file_name'].split('.')[0] + '.txt'
+        output_filename = 'llm-output.txt'
+        with open(OUTPUT_DIR + output_filename, "w", encoding="utf-8") as f:
+            f.write(api_response)
+
+        return jsonify({"feedback": api_response}), 200
+
+    except Exception as e:
         logger.exception("Error processing request")
         return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, host='0.0.0.0', port=5001)

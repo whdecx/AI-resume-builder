@@ -1,5 +1,6 @@
 from PyPDF2 import PdfReader
 from docx import Document
+import os
 
 """
 Extracts the text from the provided PDF input file_path and returns the extracted string text
