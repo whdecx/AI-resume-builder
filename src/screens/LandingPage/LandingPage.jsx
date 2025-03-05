@@ -23,30 +23,100 @@ export const LandingPage = () => {
   const [jobDescription, setJobDescription] = useState('');
   const [additionalInfo, setAdditionalInfo] = useState('');
 
-  const handleFileChange = (event) => {
+  // const handleFileChange = (event) => {
+  //   const file = event.target.files?.[0];
+  //   if (file) {
+  //     setSelectedFile(file);
+  //     console.log("File selected:", file);
+  //   }
+  // };
+
+  const handleFileChange = async (event) => {
     const file = event.target.files?.[0];
     if (file) {
       setSelectedFile(file);
       console.log("File selected:", file);
+
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+    
+        const uploadResponse = await fetch('http://localhost:5001/api/upload', {
+          method: 'POST',
+          body: formData,
+        });
+    
+        if (!uploadResponse.ok) {
+          throw new Error('File upload failed');
+        }
+        console.log("File uploaded successfully:", file.name);
+      } catch (error) {
+        console.error('Error during file upload:', error);
+        // You might want to add error handling UI here
+      }
     }
   };
 
+  // Simplify handleUploadClick to just trigger file selection
   const handleUploadClick = () => {
     document.getElementById("resumeUploadInput")?.click();
   };
 
-  const handleEvaluateClick = () => {
-    // Collect all the data before navigation
-    const userData = {
-      resume_file_name: selectedFile.name,
-      job_description: jobDescription,
-      identity_preference: selectedIdentities,
-      feedback_type_preference: selectedFeedbackTypes,
-      additional_information: additionalInfo
-    };
-    console.log('Collected user data:', userData);
-    // TODO: "Send" file so it is available to the back end.
-    navigate('/generation', { state: userData });
+  const handleEvaluateClick = async () => {
+    try {
+      // First, upload the file if it hasn't been uploaded yet
+      if (selectedFile) {
+        const formData = new FormData();
+        formData.append('file', selectedFile);
+        
+        const uploadResponse = await fetch('http://localhost:5001/api/upload', {
+          method: 'POST',
+          body: formData,
+        });
+
+        if (!uploadResponse.ok) {
+          throw new Error('File upload failed');
+        }
+      }
+
+      // Then send data to the feedback API
+      const feedbackResponse = await fetch('http://localhost:5001/api/feedback', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          resume_file_name: selectedFile.name,
+          job_description: jobDescription,
+          identity_preference: selectedIdentities,
+          feedback_type_preference: selectedFeedbackTypes,
+          additional_information: additionalInfo
+        })
+      });
+
+      if (!feedbackResponse.ok) {
+        throw new Error('Failed to get feedback');
+      }
+
+      const feedbackData = await feedbackResponse.json();
+      
+      // Navigate to generation page with both user data and feedback
+      navigate('/generation', { 
+        state: { 
+          userData: {
+            resume_file_name: selectedFile.name,
+            job_description: jobDescription,
+            identity_preference: selectedIdentities,
+            feedback_type_preference: selectedFeedbackTypes,
+            additional_information: additionalInfo
+          },
+          feedback: feedbackData.feedback
+        }
+      });
+    } catch (error) {
+      console.error('Error:', error);
+      // Add error handling UI here
+    }
   };
 
   return (

@@ -9,6 +9,15 @@ from dotenv import load_dotenv
 from openai import OpenAI
 import os
 
+# Get the absolute path to the src directory
+SRC_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Check if we're in the src directory, if not prompt user to change to it
+current_dir = os.getcwd()
+if current_dir != SRC_DIR:
+    print(f"Please change your working directory to: {SRC_DIR}")
+    sys.exit(1)
+
 # importing the library functions from the utils directory
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils import FileParser, GPTHelper, prompts
@@ -79,6 +88,48 @@ def get_resume_feedback():
 
     except Exception as e:
         logger.exception("Error processing request")
+        return jsonify({"error": str(e)}), 500
+
+"""
+Flask API endpoint to handle file uploads. Saves the uploaded file to the sample-resumes directory
+and returns a success/error message.
+
+Expected form data:
+- file: The resume file to be uploaded (PDF, DOCX, or TXT)
+"""
+@app.route('/api/upload', methods=['POST'])
+def upload_file():
+    try:
+        # Check if a file was uploaded
+        if 'file' not in request.files:
+            return jsonify({"error": "No file provided"}), 400
+        
+        file = request.files['file']
+        
+        # Check if a file was selected
+        if file.filename == '':
+            return jsonify({"error": "No file selected"}), 400
+            
+        # Check file extension
+        allowed_extensions = {'pdf', 'docx', 'txt'}
+        if not ('.' in file.filename and file.filename.rsplit('.', 1)[1].lower() in allowed_extensions):
+            return jsonify({"error": "Invalid file type. Only PDF, DOCX, and TXT files are allowed"}), 400
+        
+        # Create the sample-resumes directory if it doesn't exist
+        upload_dir = os.path.join(os.path.dirname(os.getcwd()), 'client-inputs')
+        os.makedirs(upload_dir, exist_ok=True)
+        
+        # Save the file
+        file_path = os.path.join(upload_dir, file.filename)
+        file.save(file_path)
+        
+        return jsonify({
+            "message": "File uploaded successfully",
+            "filename": file.filename
+        }), 200
+        
+    except Exception as e:
+        logger.exception("Error uploading file")
         return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":

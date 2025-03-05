@@ -4,7 +4,12 @@ from openai import OpenAI
 from dotenv import dotenv_values, load_dotenv
 from collections import defaultdict
 import typing_extensions as typing
-from utils import prompts 
+from utils import prompts
+import logging
+
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 """
 Instantiates and returns the OpenAI client using the API key within the ./utils/.env file.
