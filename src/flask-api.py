@@ -61,8 +61,8 @@ def get_resume_feedback():
             if field not in data or not data[field]:
                 return jsonify({"error": f"Missing required field: {field}"}), 400
 
-        # Extract the text from the uploaded resume file, which should be saved ./sample-resumes directory 
-        RESUME_FILE_DIRECTORY = os.path.join(os.path.dirname(os.getcwd()), 'sample-resumes') + os.sep + data['resume_file_name']
+        # Extract the text from the uploaded resume file, which should be saved ./client-inputs directory 
+        RESUME_FILE_DIRECTORY = os.path.join(os.path.dirname(os.getcwd()), 'client-inputs') + os.sep + data['resume_file_name']
         resume_content_text = FileParser.extract_text_generic(RESUME_FILE_DIRECTORY)
 
         # Construct the prompt
