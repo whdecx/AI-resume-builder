@@ -1,4 +1,5 @@
 import { UploadIcon } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import React, { useState } from "react";
 import { Button } from "../../components/ui/button";
 import {
@@ -23,6 +24,7 @@ export const LandingPage = () => {
   const [selectedFeedbackTypes, setSelectedFeedbackTypes] = useState([]);
   const [jobDescription, setJobDescription] = useState('');
   const [additionalInfo, setAdditionalInfo] = useState('');
+  const [isLoading, setIsLoading] = useState(false); // New state for loading indicator
 
   const handleFileChange = async (event) => {
     const file = event.target.files?.[0];
@@ -66,6 +68,9 @@ export const LandingPage = () => {
         alert("Please fill out all required fields.");
         return;
       }
+
+      // Set loading state to true before starting the process
+      setIsLoading(true);
 
       // First, upload the file if it hasn't been uploaded yet
       if (selectedFile) {
@@ -120,6 +125,9 @@ export const LandingPage = () => {
     } catch (error) {
       console.error('Error:', error);
       // Add error handling UI here
+    } finally {
+      // Reset loading state regardless of success or failure
+      setIsLoading(false);
     }
   };
 
@@ -140,6 +148,7 @@ export const LandingPage = () => {
           </p>
         </header>
 
+        <p><span className="text-red-500">*</span> <em><b>Required field</b></em></p>
         <div className="grid grid-cols-1 md:grid-cols-2 grid-rows-2 gap-8 items-stretch">
           <Card className="flex flex-col h-full">
             <CardHeader>
@@ -237,7 +246,6 @@ export const LandingPage = () => {
               </CardContent>
             </Card>
 
-            <p><span className="text-red-500">*</span> <em><b>Required field</b></em></p>
           </div>
 
           <Card className="flex flex-col h-full">
@@ -258,8 +266,19 @@ export const LandingPage = () => {
         </div>
 
         <div className="flex justify-center mt-12">
-          <Button className="bg-[#5ba4a4] hover:bg-[#4a9393] text-white font-bold text-xl px-8 py-4" onClick={handleEvaluateClick}>
-            Evaluate My Resume
+          <Button 
+            className="bg-[#5ba4a4] hover:bg-[#4a9393] text-white font-bold text-xl px-8 py-4" 
+            onClick={handleEvaluateClick}
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <>
+                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                Processing...
+              </>
+            ) : (
+              "Evaluate My Resume"
+            )}
           </Button>
         </div>
       </div>
