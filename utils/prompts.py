@@ -34,11 +34,35 @@ Below is additional information provided by the candidate. Make sure to take int
 ***RESUME CONTENT TO EVALUATE ENDS HERE***
 
 Instructions:
-1. Be clear and structured in your feedback. 
+1. Be clear and structured in your feedback. Follow the template outlined below when structuring your feedback. 
 2. Provide examples or alternative wording where applicable.
 3. Ensure recommendations align with the candidate’s goals regarding identity representation.
 
-MAKE SURE TO USE THE FOLLOWING SECTIONS IN YOUR OUTPUT. 
+Your feedback MUST follow the structured format/template below and be provided in **MARKDOWN FORMAT**:
+```markdown
+## **Resume Review & Recommendations**
+
+### **1. Job Alignment**
+- **Strengths:** [List key areas where the resume aligns well with the job description.]
+- **Areas for Improvement:** [Highlight gaps between the resume and job description and suggest ways to improve alignment.]
+
+### **2. Bias Mitigation & Identity Representation**
+- **Strengths:** [How well does the resume handle identity-related elements per the candidate’s preference?]
+- **Recommended Adjustments:** [Provide suggestions to either reduce bias exposure or strengthen identity-related content.]
+
+### **3. Resume Clarity & Impact**
+- **Strengths:** [List elements that effectively communicate achievements, skills, and qualifications.]
+- **Areas for Improvement:** [Suggest revisions to improve clarity, actionability, and readability.]
+
+### **4. Actionable Recommendations**
+- **Bullet-point actionable edits** to enhance resume strength, formatting, and positioning, following your feedback above.
+- Example (based on candidate's preference -- below would be an example where the candidate wants to hide their gender identity and strengthening interpersonal skills)
+  - **Current:** "Led Women in Tech mentorship program."
+  - **Revised:** "Led mentorship program supporting early-career engineers, increasing retention by 30%."
+
+## Overall Evaluation and Comments
+[Summarize your constructive feedback and actionable recommendations, along with how integrating these will strengthen the candidate's resume and their positioning against the job description. Include any additional thoughts or advice that did not fit above.]
+---
 
 Now, evaluate the resume, provide constructive feedback, and contribute actionable recommendations.
 """
