@@ -122,7 +122,7 @@ def upload_file():
         if not ('.' in file.filename and file.filename.rsplit('.', 1)[1].lower() in allowed_extensions):
             return jsonify({"error": "Invalid file type. Only PDF and DOCX files are allowed"}), 400
         
-        # Create the sample-resumes directory if it doesn't exist
+        # Create the client-inputs directory if it doesn't exist
         upload_dir = os.path.join(os.path.dirname(os.getcwd()), 'client-inputs')
         os.makedirs(upload_dir, exist_ok=True)
         

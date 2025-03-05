@@ -1,16 +1,30 @@
 import React, { useState, useEffect } from "react";
 import ReactMarkdown from 'react-markdown';
 import { useLocation } from 'react-router-dom';
+import mammoth from 'mammoth';
 
 export const GenerationPage = () => {
   const location = useLocation();
   const { userData, feedback, file } = location.state || {};
   const [fileUrl, setFileUrl] = useState(null);
+  const [docContent, setDocContent] = useState(null);
 
   useEffect(() => {
-    if (file) {
-      setFileUrl(URL.createObjectURL(file));
-    }
+    const displayFile = async () => {
+      if (file) {
+        const fileType = file.name.split('.').pop().toLowerCase();
+        
+        if (fileType === 'pdf') {
+          setFileUrl(URL.createObjectURL(file));
+        } else if (fileType === 'docx') {
+          const arrayBuffer = await file.arrayBuffer();
+          const result = await mammoth.convertToHtml({ arrayBuffer });
+          setDocContent(result.value);
+        }
+      }
+    };
+
+    displayFile();
 
     // Cleanup function to revoke object URL
     return () => {
@@ -31,17 +45,24 @@ export const GenerationPage = () => {
         
         <div className="flex">
           <div className="w-1/2">
+          <h2 className="text-xl font-semibold mb-4">File: {userData.resume_file_name}</h2>
             {fileUrl && (
               <iframe
                 src={fileUrl}
-                className="w-full h-[910px]"
+                className="w-full h-[calc(100vh-230px)] max-h-[1070px] rounded-lg border border-black"
                 title="Resume PDF"
+              />
+            )}
+            {docContent && (
+              <div 
+                className="w-full h-[calc(100vh-230px)] max-h-[1070px] overflow-auto border rounded p-4"
+                dangerouslySetInnerHTML={{ __html: docContent }}
               />
             )}
           </div>
           <div className="w-1/2 pl-8">
             <h2 className="text-xl font-semibold mb-4">AI Feedback</h2>
-            <div className="bg-gray-100 p-6 rounded-lg prose max-w-none">
+            <div className="bg-gray-100 p-6 rounded-lg prose max-w-none h-[calc(100vh-230px)] max-h-[1070px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100">
               <ReactMarkdown 
                 components={{
                   h1: ({node, ...props}) => <h1 className="text-2xl font-bold mb-4 mt-4" {...props} />,
