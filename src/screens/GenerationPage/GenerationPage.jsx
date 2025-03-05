@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from "react";
 import ReactMarkdown from 'react-markdown';
-import { useLocation } from 'react-router-dom';
+import { Button } from "../../components/ui/button";
+import { useLocation, useNavigate } from 'react-router-dom';
 import mammoth from 'mammoth';
 
 export const GenerationPage = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const { userData, feedback, file } = location.state || {};
   const [fileUrl, setFileUrl] = useState(null);
   const [docContent, setDocContent] = useState(null);
@@ -33,6 +35,16 @@ export const GenerationPage = () => {
       }
     };
   }, [file]);
+
+  const handleDownload = () => {
+    const element = document.createElement("a");
+    const fileBlob = new Blob([feedback || ""], { type: "text/plain" });
+    element.href = URL.createObjectURL(fileBlob);
+    element.download = "feedback.txt";
+    document.body.appendChild(element);
+    element.click();
+    document.body.removeChild(element);
+  };
 
   return (
     <div className="bg-white flex flex-row justify-center w-full">
@@ -75,6 +87,15 @@ export const GenerationPage = () => {
               >
                 {feedback}
               </ReactMarkdown>
+            </div>
+
+            <div className="flex justify-between mt-4">
+              <Button variant="outline" onClick={handleDownload}>
+                Export Feedback
+              </Button>
+              <Button variant="outline" onClick={() => navigate("/")}>
+                Audit Another Resume 
+              </Button>
             </div>
           </div>
         </div>

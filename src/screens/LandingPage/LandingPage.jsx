@@ -7,6 +7,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter
 } from "../../components/ui/card";
 import { Textarea } from "../../components/ui/textarea";
 import { IdentitiesMultiSelect } from "./IdentitiesMultiSelect";
@@ -22,14 +23,6 @@ export const LandingPage = () => {
   const [selectedFeedbackTypes, setSelectedFeedbackTypes] = useState([]);
   const [jobDescription, setJobDescription] = useState('');
   const [additionalInfo, setAdditionalInfo] = useState('');
-
-  // const handleFileChange = (event) => {
-  //   const file = event.target.files?.[0];
-  //   if (file) {
-  //     setSelectedFile(file);
-  //     console.log("File selected:", file);
-  //   }
-  // };
 
   const handleFileChange = async (event) => {
     const file = event.target.files?.[0];
@@ -64,6 +57,16 @@ export const LandingPage = () => {
 
   const handleEvaluateClick = async () => {
     try {
+      if (
+        !selectedFile ||
+        selectedIdentities.length === 0 ||
+        selectedFeedbackTypes.length === 0 ||
+        !jobDescription.trim()
+      ) {
+        alert("Please fill out all required fields.");
+        return;
+      }
+
       // First, upload the file if it hasn't been uploaded yet
       if (selectedFile) {
         const formData = new FormData();
@@ -140,9 +143,9 @@ export const LandingPage = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 grid-rows-2 gap-8 items-stretch">
           <Card className="flex flex-col h-full">
             <CardHeader>
-              <CardTitle className="text-2xl tracking-[-0.48px]">
-                Resume Upload
-              </CardTitle>
+            <CardTitle className="text-2xl tracking-[-0.48px]">
+              Resume Upload <span className="text-red-500">*</span>
+            </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[210px] bg-[#faf2f2] border border-dashed border-black flex flex-col items-center justify-center">
@@ -178,7 +181,7 @@ export const LandingPage = () => {
           <Card className="flex flex-col h-full">
             <CardHeader>
               <CardTitle className="text-2xl tracking-[-0.48px]">
-                Personal Preferences
+                Personal Preferences <span className="text-red-500">*</span>
               </CardTitle>
               <CardDescription>
               Share anything you wish with us to make feedbacks more personal.
@@ -217,21 +220,25 @@ export const LandingPage = () => {
             </CardContent>
           </Card>
 
-          <Card className="flex flex-col h-full">
-            <CardHeader>
-              <CardTitle className="text-2xl tracking-[-0.48px]">
-                Job Description
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-            <Textarea
-              className="min-h-[150px]"
-              placeholder="Copy-and-paste the job description here."
-              value={jobDescription}
-              onChange={(e) => setJobDescription(e.target.value)}
-            />
-            </CardContent>
-          </Card>
+          <div>
+            <Card className="flex flex-col h-full">
+              <CardHeader>
+                <CardTitle className="text-2xl tracking-[-0.48px]">
+                  Job Description <span className="text-red-500">*</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Textarea
+                  className="min-h-[150px]"
+                  placeholder="Copy-and-paste the job description here."
+                  value={jobDescription}
+                  onChange={(e) => setJobDescription(e.target.value)}
+                />
+              </CardContent>
+            </Card>
+
+            <p><span className="text-red-500">*</span> <em><b>Required field</b></em></p>
+          </div>
 
           <Card className="flex flex-col h-full">
             <CardHeader>
