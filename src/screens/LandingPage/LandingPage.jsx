@@ -32,20 +32,20 @@ export const LandingPage = () => {
 
   
 
-  // useEffect(() => {
-  //   if (userData) {
-  //     console.log("User data received:", userData);
-  //     setSelectedIdentities(userData.identity_preference || []);
-  //     setSelectedFeedbackTypes(userData.feedback_type_preference || []);
-  //     setJobDescription(userData.job_description || '');
-  //     setAdditionalInfo(userData.additional_information || '');
+  useEffect(() => {
+    if (userData) {
+      console.log("User data received:", userData);
+      setSelectedIdentities(userData.identity_preference || []);
+      setSelectedFeedbackTypes(userData.feedback_type_preference || []);
+      setJobDescription(userData.job_description || '');
+      setAdditionalInfo(userData.additional_information || '');
 
-  //     if (file) {
-  //       setSelectedFile(file);
-  //     }
-  //   }
-  //   console.log("Current state:", selectedFeedbackTypes, selectedIdentities, jobDescription, additionalInfo);
-  // }, [userData]);
+      if (file) {
+        setSelectedFile(file);
+      }
+    }
+    console.log("Current state:", selectedFeedbackTypes, selectedIdentities, jobDescription, additionalInfo);
+  }, [userData]);
 
   const handleFileChange = async (event) => {
     const file = event.target.files?.[0];
@@ -256,7 +256,7 @@ export const LandingPage = () => {
                   <CardContent>
                     <IdentitiesMultiSelect 
                       onChange={setSelectedIdentities}
-                      // initialValues={userData?.identity_preference || []}
+                      initialValues={userData?.identity_preference || []}
                     />
                   </CardContent>
                 </Card>
@@ -271,7 +271,7 @@ export const LandingPage = () => {
                   <CardContent>
                     <FeedbackMultiSelect 
                       onChange={setSelectedFeedbackTypes}
-                      // initialValues={userData?.feedback_type_preference || []}
+                      initialValues={userData?.feedback_type_preference || []}
                     />
                   </CardContent>
                 </Card>

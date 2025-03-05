@@ -95,8 +95,8 @@ export const GenerationPage = () => {
               </Button>
               <Button variant="outline" onClick={() => navigate("/", { 
                 state: { 
-                  userData: userData,
-                  file: file
+                  userData: null,
+                  file: null
                 }
               })}>
                 Audit Another Resume 
