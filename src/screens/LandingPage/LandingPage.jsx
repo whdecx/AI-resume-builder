@@ -106,8 +106,8 @@ export const LandingPage = () => {
           userData: {
             resume_file_name: selectedFile.name,
             job_description: jobDescription,
-            identity_preference: selectedIdentities,
-            feedback_type_preference: selectedFeedbackTypes,
+            identity_preference: selectedIdentities.map(identity => identity.label),
+            feedback_type_preference: selectedFeedbackTypes.map(feedback => feedback.label),
             additional_information: additionalInfo
           },
           feedback: feedbackData.feedback

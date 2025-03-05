@@ -1,6 +1,6 @@
 import os
 import sys
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory, url_for
 from flask_cors import CORS
 import requests
 import logging
@@ -8,6 +8,7 @@ import json
 from dotenv import load_dotenv
 from openai import OpenAI
 import os
+
 
 # Get the absolute path to the src directory
 SRC_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -111,9 +112,9 @@ def upload_file():
             return jsonify({"error": "No file selected"}), 400
             
         # Check file extension
-        allowed_extensions = {'pdf', 'docx', 'txt'}
+        allowed_extensions = {'pdf', 'docx'}
         if not ('.' in file.filename and file.filename.rsplit('.', 1)[1].lower() in allowed_extensions):
-            return jsonify({"error": "Invalid file type. Only PDF, DOCX, and TXT files are allowed"}), 400
+            return jsonify({"error": "Invalid file type. Only PDF and DOCX files are allowed"}), 400
         
         # Create the sample-resumes directory if it doesn't exist
         upload_dir = os.path.join(os.path.dirname(os.getcwd()), 'client-inputs')
@@ -130,6 +131,23 @@ def upload_file():
         
     except Exception as e:
         logger.exception("Error uploading file")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/files/<filename>', methods=['GET'])
+def serve_file(filename):
+    try:
+        upload_dir = os.path.join(os.path.dirname(os.getcwd()), 'client-inputs')
+        return send_from_directory(upload_dir, filename)
+    except Exception as e:
+        logger.exception("Error serving file")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/llm-output/<filename>', methods=['GET'])
+def serve_llm_output(filename):
+    try:
+        return send_from_directory(OUTPUT_DIR, filename)
+    except Exception as e:
+        logger.exception("Error serving LLM output file")
         return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
