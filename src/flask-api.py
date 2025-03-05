@@ -81,7 +81,13 @@ def get_resume_feedback():
         api_response, num_tokens, num_completion_tokens, num_prompt_tokens = GPTHelper.get_response(client, model_name, prompt, temp)
 
         #output_filename = "llm-output-" + data['resume_file_name'].split('.')[0] + '.txt'
-        output_filename = 'llm-output.txt'
+        output_filename = 'llm-output.md'
+        # Remove any code block identifiers from the response
+        if api_response.startswith('```') and api_response.endswith('```'):
+            api_response = api_response[3:-3]
+        if api_response.startswith('markdown\n'):
+            api_response = api_response[8:]
+            
         with open(OUTPUT_DIR + output_filename, "w", encoding="utf-8") as f:
             f.write(api_response)
 
@@ -131,23 +137,6 @@ def upload_file():
         
     except Exception as e:
         logger.exception("Error uploading file")
-        return jsonify({"error": str(e)}), 500
-
-@app.route('/api/files/<filename>', methods=['GET'])
-def serve_file(filename):
-    try:
-        upload_dir = os.path.join(os.path.dirname(os.getcwd()), 'client-inputs')
-        return send_from_directory(upload_dir, filename)
-    except Exception as e:
-        logger.exception("Error serving file")
-        return jsonify({"error": str(e)}), 500
-
-@app.route('/api/llm-output/<filename>', methods=['GET'])
-def serve_llm_output(filename):
-    try:
-        return send_from_directory(OUTPUT_DIR, filename)
-    except Exception as e:
-        logger.exception("Error serving LLM output file")
         return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
