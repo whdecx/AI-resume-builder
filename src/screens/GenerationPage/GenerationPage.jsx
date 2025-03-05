@@ -4,38 +4,12 @@ import { useLocation } from 'react-router-dom';
 
 export const GenerationPage = () => {
   const location = useLocation();
-  const { userData, feedback } = location.state || {};
+  const { userData, feedback, file } = location.state || {};
   const [fileUrl, setFileUrl] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const count = 0;
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        // Fetch the uploaded resume file URL
-        const fileResponse = await fetch(`http://localhost:5001/api/files/${userData.resume_file_name}`);
-        if (fileResponse.ok) {
-          const fileBlob = await fileResponse.blob();
-          const fileUrl = URL.createObjectURL(fileBlob);
-          setFileUrl(fileUrl);
-        }
-
-        // Fetch the LLM feedback
-        const feedbackResponse = await fetch(`http://localhost:5001/api/llm-output/llm-output.txt`);
-        if (feedbackResponse.ok) {
-          const feedbackText = await feedbackResponse.text();
-          setFeedback(feedbackText);
-        }
-
-        setLoading(false);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-        setLoading(false);
-      }
-    };
-
-    if (userData?.resume_file_name) {
-      fetchData();
+    if (file) {
+      setFileUrl(URL.createObjectURL(file));
     }
 
     // Cleanup function to revoke object URL
@@ -44,11 +18,7 @@ export const GenerationPage = () => {
         URL.revokeObjectURL(fileUrl);
       }
     };
-  }, [userData?.resume_file_name]);
-
-  if (loading) {
-    return <div className="text-center py-8">Loading...</div>;
-  }
+  }, [file]);
 
   return (
     <div className="bg-white flex flex-row justify-center w-full">

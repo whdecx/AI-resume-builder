@@ -110,7 +110,8 @@ export const LandingPage = () => {
             feedback_type_preference: selectedFeedbackTypes.map(feedback => feedback.label),
             additional_information: additionalInfo
           },
-          feedback: feedbackData.feedback
+          feedback: feedbackData.feedback,
+          file: selectedFile
         }
       });
     } catch (error) {
