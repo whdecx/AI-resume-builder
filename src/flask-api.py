@@ -80,8 +80,12 @@ def get_resume_feedback():
 
         api_response, num_tokens, num_completion_tokens, num_prompt_tokens = GPTHelper.get_response(client, model_name, prompt, temp)
 
+        if api_response is None:
+            raise ValueError("API response is empty. Please try again.")
+
         #output_filename = "llm-output-" + data['resume_file_name'].split('.')[0] + '.txt'
         output_filename = 'llm-output.md'
+
         # Remove any code block identifiers from the response
         if api_response.startswith('```') and api_response.endswith('```'):
             api_response = api_response[3:-3]
@@ -98,7 +102,7 @@ def get_resume_feedback():
         return jsonify({"error": str(e)}), 500
 
 """
-Flask API endpoint to handle file uploads. Saves the uploaded file to the sample-resumes directory
+Flask API endpoint to handle file uploads. Saves the uploaded file to the client-inputs directory
 and returns a success/error message.
 
 Expected form data:

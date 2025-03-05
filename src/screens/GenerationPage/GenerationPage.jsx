@@ -57,7 +57,7 @@ export const GenerationPage = () => {
         
         <div className="flex">
           <div className="w-1/2">
-          <h2 className="text-xl font-semibold mb-4">File: {userData.resume_file_name}</h2>
+          <h2 className="text-xl font-semibold mb-4">File: {userData?.resume_file_name}</h2>
             {fileUrl && (
               <iframe
                 src={fileUrl}
@@ -93,7 +93,12 @@ export const GenerationPage = () => {
               <Button variant="outline" onClick={handleDownload}>
                 Export Feedback
               </Button>
-              <Button variant="outline" onClick={() => navigate("/")}>
+              <Button variant="outline" onClick={() => navigate("/", { 
+                state: { 
+                  userData: userData,
+                  file: file
+                }
+              })}>
                 Audit Another Resume 
               </Button>
             </div>

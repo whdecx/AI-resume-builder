@@ -1,6 +1,6 @@
 import { UploadIcon } from "lucide-react";
 import { Loader2 } from "lucide-react";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Button } from "../../components/ui/button";
 import {
   Card,
@@ -13,11 +13,15 @@ import {
 import { Textarea } from "../../components/ui/textarea";
 import { IdentitiesMultiSelect } from "./IdentitiesMultiSelect";
 import { FeedbackMultiSelect } from "./FeedbackMultiSelect";
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+
 
 
 export const LandingPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { userData, file } = location.state || {};
+
   // Various state variables
   const [selectedFile, setSelectedFile] = useState(null);
   const [selectedIdentities, setSelectedIdentities] = useState([]);
@@ -25,6 +29,23 @@ export const LandingPage = () => {
   const [jobDescription, setJobDescription] = useState('');
   const [additionalInfo, setAdditionalInfo] = useState('');
   const [isLoading, setIsLoading] = useState(false); // New state for loading indicator
+
+  
+
+  // useEffect(() => {
+  //   if (userData) {
+  //     console.log("User data received:", userData);
+  //     setSelectedIdentities(userData.identity_preference || []);
+  //     setSelectedFeedbackTypes(userData.feedback_type_preference || []);
+  //     setJobDescription(userData.job_description || '');
+  //     setAdditionalInfo(userData.additional_information || '');
+
+  //     if (file) {
+  //       setSelectedFile(file);
+  //     }
+  //   }
+  //   console.log("Current state:", selectedFeedbackTypes, selectedIdentities, jobDescription, additionalInfo);
+  // }, [userData]);
 
   const handleFileChange = async (event) => {
     const file = event.target.files?.[0];
@@ -58,6 +79,8 @@ export const LandingPage = () => {
   };
 
   const handleEvaluateClick = async () => {
+    console.log("Current Eval State:", selectedFeedbackTypes, selectedIdentities, jobDescription, additionalInfo);
+
     try {
       if (
         !selectedFile ||
@@ -88,6 +111,31 @@ export const LandingPage = () => {
       }
 
       // Then send data to the feedback API
+      const identityMap = {
+        'lgbtqia': 'LGBTQIA+',
+        'race': 'Race',
+        'gender': 'Gender',
+        'neurodivergent': 'Neurodivergent',
+        'physical-disability': 'Physical Disability'
+      };
+
+      const feedbackMap = {
+        'strengthen': 'Strengthen Identities',
+        'hide': 'Hide Identities',
+        'rephrase': 'Rephrase Identities',
+        'technical': 'Strengthen Technical Skills',
+        'interpersonal': 'Strengthen Interpersonal Skills'
+      };
+
+      console.log("Data to send:", {
+        resume_file_name: selectedFile.name,
+        job_description: jobDescription,
+        identity_preference: selectedIdentities.map(value => identityMap[value]),
+        feedback_type_preference: selectedFeedbackTypes.map(value => feedbackMap[value]),
+        additional_information: additionalInfo
+      });
+
+
       const feedbackResponse = await fetch('http://localhost:5001/api/feedback', {
         method: 'POST',
         headers: {
@@ -96,8 +144,8 @@ export const LandingPage = () => {
         body: JSON.stringify({
           resume_file_name: selectedFile.name,
           job_description: jobDescription,
-          identity_preference: selectedIdentities,
-          feedback_type_preference: selectedFeedbackTypes,
+          identity_preference: selectedIdentities.map(value => identityMap[value]),
+          feedback_type_preference: selectedFeedbackTypes.map(value => feedbackMap[value]),
           additional_information: additionalInfo
         })
       });
@@ -114,8 +162,8 @@ export const LandingPage = () => {
           userData: {
             resume_file_name: selectedFile.name,
             job_description: jobDescription,
-            identity_preference: selectedIdentities.map(identity => identity.label),
-            feedback_type_preference: selectedFeedbackTypes.map(feedback => feedback.label),
+            identity_preference: selectedIdentities,
+            feedback_type_preference: selectedFeedbackTypes,
             additional_information: additionalInfo
           },
           feedback: feedbackData.feedback,
@@ -208,6 +256,7 @@ export const LandingPage = () => {
                   <CardContent>
                     <IdentitiesMultiSelect 
                       onChange={setSelectedIdentities}
+                      // initialValues={userData?.identity_preference || []}
                     />
                   </CardContent>
                 </Card>
@@ -222,6 +271,7 @@ export const LandingPage = () => {
                   <CardContent>
                     <FeedbackMultiSelect 
                       onChange={setSelectedFeedbackTypes}
+                      // initialValues={userData?.feedback_type_preference || []}
                     />
                   </CardContent>
                 </Card>

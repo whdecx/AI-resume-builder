@@ -12,8 +12,16 @@ const allFeedback = [
   { label: "Strengthen Interpersonal Skills", value: "interpersonal" },
 ];
 
-export function FeedbackMultiSelect({ onChange }) {
-  const [selectedValues, setSelectedValues] = useState([]);
+export function FeedbackMultiSelect({ onChange, initialValues = [] }) {
+  const [selectedValues, setSelectedValues] = useState(initialValues);
+  const [isFirstMount, setIsFirstMount] = useState(true);
+
+  useEffect(() => {
+    if (isFirstMount) {
+      setSelectedValues(initialValues);
+      setIsFirstMount(false);
+    }
+  }, [initialValues, isFirstMount]);
 
   const handleToggle = (value) => {
     const newValues = selectedValues.includes(value)
