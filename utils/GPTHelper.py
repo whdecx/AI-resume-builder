@@ -41,7 +41,7 @@ Input:
 - additional_information (str, optional): Any additional context provided by the user
 
 Output:
-- str: A formatted prompt for the AI model
+- str: A formatted feedback-based prompt for the AI model
 """
 def construct_prompt(resume_content_text, job_description_text, identity_preference, feedback_type_preference, additional_information=None):
     # Format the prompt with the provided inputs
@@ -60,9 +60,44 @@ def construct_prompt(resume_content_text, job_description_text, identity_prefere
            ]
 
 """
-Gets a JSON response from OpenAI client from the provided model_name using the given prompt.
-The response may change based on the given temperature. Returns an empty string in the response
-output if repeatedly failed to get a proper JSON-format response from the client.
+Constructs a prompt for GPT-4o to evaluate and compare between two resumes, determining which resume
+aligns with the job description, potentially mitigates bias the most, has better clarity and impact, etc
+based on user inputs.
+
+Input:
+- resume_content_text_1 (str): The text content of the user's first resume being compared
+- resume_content_text_2 (str): The text content of the user's second resume being compared
+- job_description_text (str): The text of the job description
+- identity_preference (str): The identity categories the user wants feedback on
+- feedback_type_preference (str): Whether to highlight or minimize identity elements
+- additional_information (str, optional): Any additional context provided by the user
+
+Output:
+- str: A formatted comparison-based prompt for the AI model
+"""
+def construct_prompt_comparison(resume_content_text_1, resume_content_text_2, job_description_text, identity_preference, 
+                                feedback_type_preference, additional_information=None):
+    # Format the prompt with the provided inputs
+    formatted_prompt = prompts.prompt_comparison.format(
+        job_description=job_description_text,
+        identities=identity_preference,
+        feedback_approach=feedback_type_preference,
+        additional_info=additional_information if additional_information else "No additional information provided.",
+        resume_1=resume_content_text_1,
+        resume_2=resume_content_text_2,
+    )
+    
+    # Return the messages in GPT-4o compatible format
+    return [
+            {"role": "system", "content": prompts.system_role_comparison},
+            {"role": "user", "content": formatted_prompt}
+           ]
+
+
+"""
+Gets a string response from OpenAI client from the provided model_name using the given prompt.
+The response may change based on the given temperature. Returns None if the OpenAI model cannot generate
+a string after three tries.
 
 Input:
 - client: OpenAI client to send prompts and retrieve responses
@@ -72,7 +107,7 @@ Input:
 based on LLM literature
 
 Output:
-- response: full generated response. empty string if failed to get proper JSON response
+- response: full generated response. None value if failed to get proper generated response
 - num_tokens: Number of total tokens used for cost tracking purposes
 - num_completion_tokens: Number of output tokens used for cost tracking purposes
 - num_prompt_tokens: Number of input tokens used for cost tracking purposes
@@ -88,7 +123,6 @@ def get_response(client, model_name, prompt, temperature):
                 model=model_name, # either gpt-4 or gpt-4o
                 messages=prompt, 
                 temperature=temperature,  # Control the randomness of the output
-                #response_format={"type": "json_object"}  # Ensure output is in JSON format
             )
             num_tokens += response.usage.total_tokens
             num_completion_tokens += response.usage.completion_tokens

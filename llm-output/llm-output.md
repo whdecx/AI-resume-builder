@@ -2,41 +2,47 @@
 ## **Resume Review & Recommendations**
 
 ### **1. Job Alignment**
-- **Strengths:** 
-  - The candidate's education in computer science and involvement in relevant activities like the Association of Computing Machinery aligns well with a Software Engineering Internship.
-  - The coursework listed is relevant to software engineering, showcasing foundational knowledge in programming and software design.
-  
-- **Areas for Improvement:** 
-  - The resume could benefit from more direct references to software engineering skills or projects, such as coding languages or specific software tools used, to better match typical job descriptions for software engineering internships.
+- **Strengths:**
+  - The candidate has a strong educational background with a Ph.D. in progress and a Master's in Computer Science, aligning well with the preferred qualifications for advanced degrees.
+  - Extensive research experience in AI and accessibility, which aligns with Amazon's focus on innovative technology and solving complex problems.
+  - Publications and presentations at conferences demonstrate the candidate's ability to communicate findings, aligning with the job's requirement for sharing learnings and innovations.
+
+- **Areas for Improvement:**
+  - The resume could better highlight specific programming languages and technical skills directly relevant to the job, such as Python, C, or C++, which are mentioned in the basic qualifications.
+  - More emphasis on experience with distributed systems, algorithms, and databases could strengthen alignment with the preferred qualifications.
 
 ### **2. Bias Mitigation & Identity Representation**
-- **Strengths:** 
-  - The resume does not overtly disclose race-related identity elements, which aligns with the candidate's preference for focusing on technical skills.
-  
-- **Recommended Adjustments:** 
-  - Consider integrating any technical skills or experiences that may have been gained through identity-related opportunities without explicitly mentioning race. For example, if any technical projects or skills were developed through diversity programs, highlight the technical aspects.
+- **Strengths:**
+  - The resume includes leadership roles and contributions to diversity and inclusion initiatives, such as the Huskies for Neurodiversity, which aligns with the candidate's preference to strengthen identity representation.
+  - The candidate's work on reducing disability bias in AI is a strong point that can be leveraged as a technical and ethical strength.
+
+- **Recommended Adjustments:**
+  - Consider rephrasing identity-related elements to emphasize technical and leadership skills. For example, highlight the impact of neurodiversity advocacy on team dynamics or innovation.
+  - Ensure that identity-related awards and activities are framed in a way that underscores their relevance to the role, such as problem-solving or leadership skills.
 
 ### **3. Resume Clarity & Impact**
-- **Strengths:** 
-  - The resume is well-organized with clear sections for education, work experience, leadership, and awards.
-  - The use of bullet points effectively communicates achievements and responsibilities.
-  
-- **Areas for Improvement:** 
-  - The objective statement could be more specific to the job description and highlight key skills or experiences.
-  - Quantify achievements where possible to enhance impact, such as specifying the outcomes of the research internship or the impact of leadership roles.
+- **Strengths:**
+  - The resume effectively communicates a wide range of research and industry experiences, showcasing the candidate's depth of knowledge and expertise.
+  - Publications and presentations are well-documented, demonstrating the candidate's active engagement in the academic and professional community.
+
+- **Areas for Improvement:**
+  - The resume is dense and could benefit from clearer section headings and bullet points to improve readability.
+  - Some experiences could be condensed to focus more on key achievements and outcomes, making it easier for hiring managers to identify relevant skills quickly.
 
 ### **4. Actionable Recommendations**
 - **Bullet-point actionable edits:**
-  - **Current Objective:** "Seeking a Software Engineering Internship for Summer 2021 where I can learn and develop my experience."
-  - **Revised Objective:** "Aspiring Software Engineer seeking a Summer 2021 internship to leverage skills in programming and software design, contributing to innovative projects."
+  - **Current:** "Led a autoethnography on generative AI and its opportunities for and barriers to accessibility."
+  - **Revised:** "Led research on generative AI's accessibility opportunities, enhancing tools for broader user engagement."
   
-  - **Current Work Experience:** "Studied the FoxG1 Syndrome and the effects of the FLP gene on the development of the brain."
-  - **Revised Work Experience:** "Conducted research on FoxG1 Syndrome, utilizing biotech software to analyze genetic data, enhancing data analysis skills."
+  - **Current:** "Worked with the organization to bring awareness to educators and faculty on the needs of neurodiverse students."
+  - **Revised:** "Advocated for neurodiverse students, improving educational strategies and fostering inclusive environments."
 
-  - **Current Leadership Role:** "Planned the logistics for the biggest ACM event of the year, Fall Fest, which had over 400 attendees."
-  - **Revised Leadership Role:** "Led logistical planning for ACM's Fall Fest, coordinating with teams to successfully host over 400 attendees, demonstrating strong project management skills."
+  - **Current:** "Tom Wilson Leadership in Disability Award (Finalist)"
+  - **Revised:** "Finalist for Leadership in Disability Award, recognizing innovative contributions to accessibility in technology."
+
+- Highlight programming languages and technical skills more prominently in the skills section or within relevant experiences.
 
 ## Overall Evaluation and Comments
-The resume effectively highlights the candidate's educational background and leadership experiences, which are valuable for a software engineering internship. However, to strengthen alignment with the job description, the candidate should emphasize specific technical skills and experiences relevant to software engineering. By refining the objective statement and quantifying achievements, the resume will better showcase the candidate's potential contributions to a software engineering team. Additionally, integrating technical skills from identity-related experiences without explicit identity disclosure will align with the candidate's preferences and enhance their technical positioning.
+The candidate's resume showcases a strong academic and research background, particularly in AI and accessibility, which aligns well with Amazon's focus on innovative technology. To enhance alignment with the job description, the candidate should emphasize specific programming skills and experience with distributed systems and algorithms. By rephrasing identity-related elements to highlight technical and leadership skills, the candidate can mitigate potential biases while strengthening their unique contributions to diversity and inclusion. Implementing these recommendations will improve the resume's clarity, impact, and alignment with the job requirements, positioning the candidate as a strong contender for the role.
 
 ---
