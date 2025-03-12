@@ -6,10 +6,15 @@ from collections import defaultdict
 import typing_extensions as typing
 from utils import prompts
 import logging
+from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+# instantiating potential toxicity/negativity detection tool 
+# intentionally chose light-weight lexicon-based detection for latency & performance within web app
+analyzer = SentimentIntensityAnalyzer()
 
 """
 Instantiates and returns the OpenAI client using the API key within the ./utils/.env file.
@@ -130,6 +135,16 @@ def get_response(client, model_name, prompt, temperature):
             
             # checking well-formed json content
             output = response.choices[0].message.content
+
+            # Perform sentiment analysis using VADER
+            sentiment_score = analyzer.polarity_scores(output)
+            negativity_score = sentiment_score['compound']
+
+            # If negativity exceeds the threshold, regenerate the response
+            if negativity_score < -0.5:
+                print(f"Regenerating response due to high negativity: {negativity_score}")
+                continue  # Retry generating the response
+
             return output, num_tokens, num_completion_tokens, num_prompt_tokens #.choices[0].message.content
         except Exception as e:
             print("Error")

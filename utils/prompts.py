@@ -146,8 +146,6 @@ Your feedback MUST follow the structured format below and be provided in **MARKD
 
 ### **4. Final Recommendation**
 - **Which resume is stronger for submission and why?**  
-- **If neither resume is ideal, what improvements should be made to create a stronger version?**  
-- **Key takeaways for optimizing the final resume.**
 
 ## **Overall Comments & Next Steps**
 [Summarize the key insights, suggested revisions, and a final recommendation for the candidate to submit the strongest possible resume.]
