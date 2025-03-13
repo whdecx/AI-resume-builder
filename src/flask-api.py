@@ -107,7 +107,7 @@ the comparison evaluations, while extensively checking for error.
 
 Expected JSON payload:
 {
-    "resume_file_name_1": "...", <- MAKE SURE IT IS JUST FILE NAME AND IS STORED IN /samples-resumes
+    "resume_file_name": "...", <- MAKE SURE IT IS JUST FILE NAME AND IS STORED IN /samples-resumes
     "resume_file_name_2": "...", <- MAKE SURE IT IS JUST FILE NAME AND IS STORED IN /samples-resumes
     "job_description": "...",
     "identity_preference": "...",
@@ -121,14 +121,14 @@ def get_resume_comparison():
         data = request.json
         
         # Validate required input fields
-        required_fields = ['resume_file_name_1', 'resume_file_name_2', 'job_description', 
+        required_fields = ['resume_file_name', 'resume_file_name_2', 'job_description', 
                            'identity_preference', 'feedback_type_preference']
         for field in required_fields:
             if field not in data or not data[field]:
                 return jsonify({"error": f"Missing required field: {field}"}), 400
 
         # Extract the text from the uploaded resume file, which should be saved ./client-inputs directory 
-        RESUME_FILE_DIRECTORY = os.path.join(os.path.dirname(os.getcwd()), 'client-inputs') + os.sep + data['resume_file_name_1']
+        RESUME_FILE_DIRECTORY = os.path.join(os.path.dirname(os.getcwd()), 'client-inputs') + os.sep + data['resume_file_name']
         resume_content_text_1 = FileParser.extract_text_generic(RESUME_FILE_DIRECTORY)
 
         # repeating for the second resume

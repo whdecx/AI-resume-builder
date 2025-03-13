@@ -1,0 +1,33 @@
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "../../components/ui/button";
+
+export function WelcomePage() {
+  const navigate = useNavigate();
+
+  const handleContinue = () => {
+    navigate("/upload");
+  };
+
+  return (
+    <div className="bg-white min-h-screen flex flex-col items-center justify-center text-center px-4">
+          <header className="text-center mb-6">
+          <h1 className="font-bold text-[32px] leading-8 mb-4 [font-family:'Inter',Helvetica]">
+            Inclusive Resume Assistant
+          </h1>
+
+          <p className="text-xl leading-5 max-w-[975px] mx-auto">
+            Our free AI-powered Resume Assistant provides actionable steps to
+            strengthen resume for job descriptions, retain their intersectional
+            identities, and mitigate identity-related biases to stand out.
+          </p>
+        </header>
+      <Button
+        className="bg-[#5ba4a4] hover:bg-[#4a9393] text-white font-bold text-xl px-8 py-4"
+        onClick={handleContinue}
+      >
+        Get Started
+      </Button>
+    </div>
+  );
+}

@@ -20,10 +20,11 @@ import { useLocation, useNavigate } from 'react-router-dom';
 export const LandingPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { userData, file } = location.state || {};
+  const { userData, file, file2} = location.state || {} || {};
 
   // Various state variables
   const [selectedFile, setSelectedFile] = useState(null);
+  const [selectedFile2, setSelectedFile2] = useState(null);
   const [selectedIdentities, setSelectedIdentities] = useState([]);
   const [selectedFeedbackTypes, setSelectedFeedbackTypes] = useState([]);
   const [jobDescription, setJobDescription] = useState('');
@@ -43,19 +44,52 @@ export const LandingPage = () => {
       if (file) {
         setSelectedFile(file);
       }
+
+      if (file2) {
+        setSelectedFile2(file2);
+      }
     }
     console.log("Current state:", selectedFeedbackTypes, selectedIdentities, jobDescription, additionalInfo);
   }, [userData]);
 
   const handleFileChange = async (event) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      setSelectedFile(file);
-      console.log("File selected:", file);
+    const files = Array.from(event.target.files);
+
+    if (files.length > 2) {
+      alert("You can only upload up to 2 resumes.");
+      return;
+    }
+    setSelectedFile2(null);
+    const file = files[0];
+    setSelectedFile(file);
+    console.log("File selected:", file);
+
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+  
+      const uploadResponse = await fetch('http://localhost:5001/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+  
+      if (!uploadResponse.ok) {
+        throw new Error('File upload failed');
+      }
+      console.log("File uploaded successfully:", file.name);
+    } catch (error) {
+      console.error('Error during file upload:', error);
+      // You might want to add error handling UI here
+    }
+
+    if (files.length == 2) {
+      const file2 = files[1];
+      setSelectedFile2(file2);
+      console.log("File 2 selected:", file2);
 
       try {
         const formData = new FormData();
-        formData.append('file', file);
+        formData.append('file', file2);
     
         const uploadResponse = await fetch('http://localhost:5001/api/upload', {
           method: 'POST',
@@ -65,7 +99,7 @@ export const LandingPage = () => {
         if (!uploadResponse.ok) {
           throw new Error('File upload failed');
         }
-        console.log("File uploaded successfully:", file.name);
+        console.log("File uploaded successfully:", file2.name);
       } catch (error) {
         console.error('Error during file upload:', error);
         // You might want to add error handling UI here
@@ -110,6 +144,20 @@ export const LandingPage = () => {
         }
       }
 
+      if (selectedFile2) {
+        const formData = new FormData();
+        formData.append('file', selectedFile2);
+        
+        const uploadResponse = await fetch('http://localhost:5001/api/upload', {
+          method: 'POST',
+          body: formData,
+        });
+
+        if (!uploadResponse.ok) {
+          throw new Error('File upload failed');
+        }
+      }
+
       // Then send data to the feedback API
       const identityMap = {
         'lgbtqia': 'LGBTQIA+',
@@ -129,38 +177,59 @@ export const LandingPage = () => {
 
       console.log("Data to send:", {
         resume_file_name: selectedFile.name,
+        resume_file_name_2: selectedFile2?.name || null,
         job_description: jobDescription,
         identity_preference: selectedIdentities.map(value => identityMap[value]),
         feedback_type_preference: selectedFeedbackTypes.map(value => feedbackMap[value]),
         additional_information: additionalInfo
       });
 
+      let response = null
 
-      const feedbackResponse = await fetch('http://localhost:5001/api/feedback', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          resume_file_name: selectedFile.name,
-          job_description: jobDescription,
-          identity_preference: selectedIdentities.map(value => identityMap[value]),
-          feedback_type_preference: selectedFeedbackTypes.map(value => feedbackMap[value]),
-          additional_information: additionalInfo
-        })
-      });
+      if (selectedFile2) {
+        response = await fetch('http://localhost:5001/api/comparison', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            resume_file_name: selectedFile.name,
+            resume_file_name_2: selectedFile2.name,
+            job_description: jobDescription,
+            identity_preference: selectedIdentities.map(value => identityMap[value]),
+            feedback_type_preference: selectedFeedbackTypes.map(value => feedbackMap[value]),
+            additional_information: additionalInfo
+          })
+        });
 
-      if (!feedbackResponse.ok) {
+        
+      } else {
+        response = await fetch('http://localhost:5001/api/feedback', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            resume_file_name: selectedFile.name,
+            job_description: jobDescription,
+            identity_preference: selectedIdentities.map(value => identityMap[value]),
+            feedback_type_preference: selectedFeedbackTypes.map(value => feedbackMap[value]),
+            additional_information: additionalInfo
+          })
+        });
+      }
+      if (!response.ok) {
         throw new Error('Failed to get feedback');
       }
 
-      const feedbackData = await feedbackResponse.json();
+      const feedbackData = await response.json();
       
       // Navigate to generation page with both user data and feedback
-      navigate('/generation', { 
+      navigate('/feedback', { 
         state: { 
           userData: {
             resume_file_name: selectedFile.name,
+            resume_file_name_2: selectedFile2?.name || null,
             job_description: jobDescription,
             identity_preference: selectedIdentities,
             feedback_type_preference: selectedFeedbackTypes,
@@ -208,10 +277,10 @@ export const LandingPage = () => {
               <div className="h-[210px] bg-[#faf2f2] border border-dashed border-black flex flex-col items-center justify-center">
                 <UploadIcon className="w-12 h-12 mb-2" />
                 <p className="font-heading text-center mb-2">
-                  Upload your resume file here
+                  Upload your resume file(s) here (up to 2 files)
                 </p>
                 <p className="text-[15px] font-semibold mb-2">
-                  English resumes in PDF and Word Docs. Max 2MB file in size.
+                  English resumes in PDF and Word Docs (max upload of 2MB)
                 </p>
 
                 <input
@@ -219,6 +288,7 @@ export const LandingPage = () => {
                   type="file"
                   accept=".pdf,.doc,.docx"
                   className="hidden"
+                  multiple
                   onChange={handleFileChange}
                 />
 
@@ -227,11 +297,15 @@ export const LandingPage = () => {
                 </Button>
               </div>
 
-              {selectedFile && (
+              {selectedFile2 ? (
+                <p className="mt-2 text-sm text-gray-600">
+                  Selected files: {selectedFile.name}, {selectedFile2.name}
+                </p>
+              ) : selectedFile ? (
                 <p className="mt-2 text-sm text-gray-600">
                   Selected file: {selectedFile.name}
                 </p>
-              )}
+              ) : null}
             </CardContent>
           </Card>
 

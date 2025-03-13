@@ -51,13 +51,19 @@ export const GenerationPage = () => {
       <div className="bg-white w-full max-w-[1800px] py-9 px-4 relative">
         <header className="text-center mb-16">
           <h1 className="font-bold text-[32px] leading-8 mb-6 [font-family:'Inter',Helvetica]">
-            Inclusive Resume Assistant
+            Resume Feedback
           </h1>
         </header>
         
         <div className="flex">
           <div className="w-1/2">
-          <h2 className="text-xl font-semibold mb-4">File: {userData?.resume_file_name}</h2>
+          {userData?.resume_file_name_2 ? (
+            <div>
+              <h2 className="text-xl font-semibold mb-2">Resume 1: {userData.resume_file_name}</h2>
+              <h2 className="text-xl font-semibold mb-2">Resume 2: {userData.resume_file_name_2}</h2>
+            </div>
+          ) : (<h2 className="text-xl font-semibold mb-2">File: {userData?.resume_file_name}</h2>          )}
+            
             {fileUrl && (
               <iframe
                 src={fileUrl}
@@ -93,13 +99,13 @@ export const GenerationPage = () => {
               <Button variant="outline" onClick={handleDownload}>
                 Export Feedback
               </Button>
-              <Button variant="outline" onClick={() => navigate("/", { 
+              <Button variant="outline" onClick={() => navigate("/upload", { 
                 state: { 
                   userData: null,
                   file: null
                 }
               })}>
-                Audit Another Resume 
+                Audit Another Resume(s) 
               </Button>
             </div>
           </div>
