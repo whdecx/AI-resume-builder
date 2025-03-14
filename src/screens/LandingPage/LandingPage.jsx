@@ -253,15 +253,11 @@ export const LandingPage = () => {
       <div className="bg-white w-full max-w-[1280px] py-9 px-4 relative">
         <header className="text-center mb-16">
           <h1 className="font-bold text-[32px] leading-8 mb-6 [font-family:'Inter',Helvetica]">
-            Inclusive Resume Assistant
+            Upload & Personalize Your Resume Feedback
           </h1>
-          <h2 className="font-bold text-[25px] leading-[25px] mb-4">
-            Get AI feedback on your resume, instantly.
-          </h2>
           <p className="text-xl leading-5 max-w-[975px] mx-auto">
-            Our free AI-powered Resume Assistant provides actionable steps to
-            strengthen resume for job descriptions, retain their intersectional
-            identities, and mitigate identity-related biases to stand out.
+            Upload a single resume to get AI feedback or upload two 
+            resumes to compare the feedback side by side.
           </p>
         </header>
 
