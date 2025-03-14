@@ -34,30 +34,6 @@ export const LandingPage = () => {
   const [isToggled, setIsToggled] = useState(false);
   const [uploadAttempted, setUploadAttempted] = useState(false);
 
-  const handleToggle = () => {
-    setIsToggled(!isToggled);
-  };
-  
-
-  useEffect(() => {
-    if (userData) {
-      console.log("User data received:", userData);
-      setSelectedIdentities(userData.identity_preference || []);
-      setSelectedFeedbackTypes(userData.feedback_type_preference || []);
-      setJobDescription(userData.job_description || '');
-      setAdditionalInfo(userData.additional_information || '');
-
-      if (file) {
-        setSelectedFile(file);
-      }
-
-      if (file2) {
-        setSelectedFile2(file2);
-      }
-    }
-    console.log("Current state:", selectedFeedbackTypes, selectedIdentities, jobDescription, additionalInfo);
-  }, [userData]);
-
   const handleFileChange = async (event) => {
     const files = Array.from(event.target.files);
 
