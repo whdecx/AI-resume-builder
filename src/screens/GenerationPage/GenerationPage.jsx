@@ -9,7 +9,9 @@ export const GenerationPage = () => {
   const navigate = useNavigate();
   const {userData, feedback, selectedFile, selectedFile2 } = location.state || {};
   const [fileUrl, setFileUrl] = useState(null);
+  const [fileUrl2, setFileUrl2] = useState(null);
   const [docContent, setDocContent] = useState(null);
+  const [docContent2, setDocContent2] = useState(null);
 
     // Debug logging to verify what's coming through
     useEffect(() => {
@@ -47,6 +49,38 @@ export const GenerationPage = () => {
     };
   }, [selectedFile]);
 
+  // Process second file
+  useEffect(() => {
+    if (!selectedFile2) return;
+    
+    const fileType = selectedFile2.name.split('.').pop().toLowerCase();
+    
+    const displayFile = async () => {
+      if (fileType === 'pdf') {
+        const url = URL.createObjectURL(selectedFile2);
+        setFileUrl2(url);
+      } else if (['docx', 'doc'].includes(fileType)) {
+        try {
+          const arrayBuffer = await selectedFile2.arrayBuffer();
+          const result = await mammoth.convertToHtml({ arrayBuffer });
+          setDocContent2(result.value);
+        } catch (error) {
+          console.error("Error converting document:", error);
+        }
+      }
+    };
+  
+    displayFile();
+  
+    // Cleanup function only runs when component unmounts or selectedFile2 changes
+    return () => {
+      if (fileUrl2) {
+        URL.revokeObjectURL(fileUrl2);
+        setFileUrl2(null); // Reset the state when cleaning up
+      }
+    };
+  }, [selectedFile2]);
+
   const handleDownload = () => {
     const element = document.createElement("a");
     const fileBlob = new Blob([feedback || ""], { type: "text/plain" });
@@ -67,30 +101,53 @@ export const GenerationPage = () => {
         </header>
         
         <div className="flex">
-          <div className="w-1/2">
-          {userData?.resume_file_name_2 ? (
-            <div>
-              <h2 className="text-xl font-semibold mb-2">Resume 1: {userData.resume_file_name}</h2>
-              <h2 className="text-xl font-semibold mb-2">Resume 2: {userData.resume_file_name_2}</h2>
-            </div>
-          ) : (<h2 className="text-xl font-semibold mb-2">File: {userData?.resume_file_name}</h2>          )}
-            
-            {fileUrl && (
-              <iframe
-                src={fileUrl}
-                className="w-full h-[calc(100vh-230px)] max-h-[1070px] rounded-lg border border-black"
-                title="Resume PDF"
-              />
+          <div className="w-1/2 flex flex-col">
+            {userData?.resume_file_name_2 ? (
+              <div className="mb-2">
+                <h2 className="text-xl font-semibold mb-1">Resume 1: {userData.resume_file_name}</h2>
+              </div>
+            ) : (
+              <h2 className="text-xl font-semibold mb-2">File: {userData?.resume_file_name}</h2>
             )}
-            {docContent && (
-              <div 
-                className="w-full h-[calc(100vh-230px)] max-h-[1070px] overflow-auto border rounded p-4"
-                dangerouslySetInnerHTML={{ __html: docContent }}
-              />
+            
+            <div className={selectedFile2 ? "h-[calc(50vh-135px)] mb-2" : "h-[calc(100vh-230px)]"}>
+              {fileUrl && (
+                <iframe
+                  src={fileUrl}
+                  className="w-full h-full rounded-lg border border-black"
+                  title="Resume PDF"
+                />
+              )}
+              {docContent && (
+                <div 
+                  className="w-full h-full overflow-auto border rounded p-4"
+                  dangerouslySetInnerHTML={{ __html: docContent }}
+                />
+              )}
+            </div>
+
+            {/* Display second file if exists */}
+            {selectedFile2 && (
+              <div className="h-[calc(50vh-140px)]">
+                <h2 className="text-xl font-semibold mb-1">Resume 2: {userData?.resume_file_name_2}</h2>
+                {fileUrl2 && (
+                  <iframe
+                    src={fileUrl2}
+                    className="w-full h-full rounded-lg border border-black"
+                    title="Second Resume PDF"
+                  />
+                )}
+                {docContent2 && (
+                  <div 
+                    className="w-full h-full overflow-auto border rounded p-4"
+                    dangerouslySetInnerHTML={{ __html: docContent2 }}
+                  />
+                )}
+              </div>
             )}
           </div>
           <div className="w-1/2 pl-8">
-            <h2 className="text-xl font-semibold mb-4">AI Feedback</h2>
+            <h2 className="text-xl font-semibold mb-2">AI Feedback</h2>
             <div className="bg-gray-100 p-6 rounded-lg prose max-w-none h-[calc(100vh-230px)] max-h-[1070px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100">
               <ReactMarkdown 
                 components={{
