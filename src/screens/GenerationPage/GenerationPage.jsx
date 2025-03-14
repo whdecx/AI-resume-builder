@@ -7,40 +7,51 @@ import mammoth from 'mammoth';
 export const GenerationPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { userData, feedback, file } = location.state || {};
+  const {userData, feedback, selectedFile, selectedFile2 } = location.state || {};
   const [fileUrl, setFileUrl] = useState(null);
   const [docContent, setDocContent] = useState(null);
 
+    // Debug logging to verify what's coming through
+    useEffect(() => {
+      console.log("Location state:", location.state);
+    }, [location.state]);
+
   useEffect(() => {
+    if (!selectedFile) return;
+    
+    const fileType = selectedFile.name.split('.').pop().toLowerCase();
+    
     const displayFile = async () => {
-      if (file) {
-        const fileType = file.name.split('.').pop().toLowerCase();
-        
-        if (fileType === 'pdf') {
-          setFileUrl(URL.createObjectURL(file));
-        } else if (fileType === 'docx') {
-          const arrayBuffer = await file.arrayBuffer();
+      if (fileType === 'pdf') {
+        const url = URL.createObjectURL(selectedFile);
+        setFileUrl(url);
+      } else if (['docx', 'doc'].includes(fileType)) {
+        try {
+          const arrayBuffer = await selectedFile.arrayBuffer();
           const result = await mammoth.convertToHtml({ arrayBuffer });
           setDocContent(result.value);
+        } catch (error) {
+          console.error("Error converting document:", error);
         }
       }
     };
-
+  
     displayFile();
-
-    // Cleanup function to revoke object URL
+  
+    // Cleanup function only runs when component unmounts or selectedFile changes
     return () => {
       if (fileUrl) {
         URL.revokeObjectURL(fileUrl);
+        setFileUrl(null); // Reset the state when cleaning up
       }
     };
-  }, [file]);
+  }, [selectedFile]);
 
   const handleDownload = () => {
     const element = document.createElement("a");
     const fileBlob = new Blob([feedback || ""], { type: "text/plain" });
     element.href = URL.createObjectURL(fileBlob);
-    element.download = "feedback.txt";
+    element.download = "feedback.md";
     document.body.appendChild(element);
     element.click();
     document.body.removeChild(element);
@@ -100,10 +111,6 @@ export const GenerationPage = () => {
                 Export Feedback
               </Button>
               <Button variant="outline" onClick={() => navigate("/upload", { 
-                state: { 
-                  userData: null,
-                  file: null
-                }
               })}>
                 Audit Another Resume(s) 
               </Button>

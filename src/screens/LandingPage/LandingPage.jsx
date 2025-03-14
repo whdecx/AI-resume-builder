@@ -20,7 +20,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 export const LandingPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { userData, file, file2} = location.state || {} || {};
+  const { userData} = location.state || {} || {};
 
   // Various state variables
   const [selectedFile, setSelectedFile] = useState(null);
@@ -31,6 +31,12 @@ export const LandingPage = () => {
   const [additionalInfo, setAdditionalInfo] = useState('');
   const [isLoading, setIsLoading] = useState(false); // New state for loading indicator
 
+  const [isToggled, setIsToggled] = useState(false);
+  const [uploadAttempted, setUploadAttempted] = useState(false);
+
+  const handleToggle = () => {
+    setIsToggled(!isToggled);
+  };
   
 
   useEffect(() => {
@@ -54,6 +60,8 @@ export const LandingPage = () => {
 
   const handleFileChange = async (event) => {
     const files = Array.from(event.target.files);
+
+    console.log("Files selected:", files);
 
     if (files.length > 2) {
       alert("You can only upload up to 2 resumes.");
@@ -109,6 +117,7 @@ export const LandingPage = () => {
 
   // Simplify handleUploadClick to just trigger file selection
   const handleUploadClick = () => {
+    setUploadAttempted(true);
     document.getElementById("resumeUploadInput")?.click();
   };
 
@@ -126,37 +135,56 @@ export const LandingPage = () => {
         return;
       }
 
+      // Add resume count validation based on toggle state
+      if (isToggled) {
+        // Compare mode - needs exactly 2 files
+        if (!selectedFile || !selectedFile2) {
+          alert("Compare mode requires two resume files. Please upload both resumes.");
+          return;
+        }
+      } else {
+        // Individual mode - needs exactly 1 file
+        if (!selectedFile) {
+          alert("Please upload a resume file.");
+          return;
+        }
+        if (selectedFile2) {
+          alert("Individual mode requires only one resume file. Please toggle to Compare mode if you want to evaluate two resumes.");
+          return;
+        }
+      }
+
       // Set loading state to true before starting the process
       setIsLoading(true);
 
-      // First, upload the file if it hasn't been uploaded yet
-      if (selectedFile) {
-        const formData = new FormData();
-        formData.append('file', selectedFile);
+      // // First, upload the file if it hasn't been uploaded yet
+      // if (selectedFile) {
+      //   const formData = new FormData();
+      //   formData.append('file', selectedFile);
         
-        const uploadResponse = await fetch('http://localhost:5001/api/upload', {
-          method: 'POST',
-          body: formData,
-        });
+      //   const uploadResponse = await fetch('http://localhost:5001/api/upload', {
+      //     method: 'POST',
+      //     body: formData,
+      //   });
 
-        if (!uploadResponse.ok) {
-          throw new Error('File upload failed');
-        }
-      }
+      //   if (!uploadResponse.ok) {
+      //     throw new Error('File upload failed');
+      //   }
+      // }
 
-      if (selectedFile2) {
-        const formData = new FormData();
-        formData.append('file', selectedFile2);
+      // if (selectedFile2) {
+      //   const formData = new FormData();
+      //   formData.append('file', selectedFile2);
         
-        const uploadResponse = await fetch('http://localhost:5001/api/upload', {
-          method: 'POST',
-          body: formData,
-        });
+      //   const uploadResponse = await fetch('http://localhost:5001/api/upload', {
+      //     method: 'POST',
+      //     body: formData,
+      //   });
 
-        if (!uploadResponse.ok) {
-          throw new Error('File upload failed');
-        }
-      }
+      //   if (!uploadResponse.ok) {
+      //     throw new Error('File upload failed');
+      //   }
+      // }
 
       // Then send data to the feedback API
       const identityMap = {
@@ -223,6 +251,9 @@ export const LandingPage = () => {
       }
 
       const feedbackData = await response.json();
+
+      console.log("File1: ", selectedFile);
+      console.log("File2: ", selectedFile2);
       
       // Navigate to generation page with both user data and feedback
       navigate('/feedback', { 
@@ -236,7 +267,8 @@ export const LandingPage = () => {
             additional_information: additionalInfo
           },
           feedback: feedbackData.feedback,
-          file: selectedFile
+          selectedFile: selectedFile,
+          selectedFile2: selectedFile2 || null
         }
       });
     } catch (error) {
@@ -262,17 +294,44 @@ export const LandingPage = () => {
 
         <p><span className="text-red-500">*</span> <em><b>Required field</b></em></p>
         <div className="grid grid-cols-1 md:grid-cols-2 grid-rows-2 gap-8 items-stretch">
-          <Card className="flex flex-col h-full">
+          <Card className="flex flex-col h-full relative">
+
+            {/* Toggle button with fixed dimensions and positioning */}
+            <div className="absolute top-4 right-4 flex flex-col items-center z-10">
+              <div className="w-11 h-6 relative">
+                <button
+                  onClick={() => setIsToggled(!isToggled)}
+                  className="absolute inset-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
+                  style={{ backgroundColor: isToggled ? "#2563eb" : "#e5e7eb" }}
+                >
+                  <span
+                    className="absolute top-0.5 left-0.5 h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-200 ease-in-out"
+                    style={{ transform: isToggled ? "translateX(20px)" : "translateX(0)" }}
+                  />
+                </button>
+              </div>
+              {/* Fixed-width container for the label */}
+              <div className="w-36 text-center mt-1">
+                <span className="text-sm">
+                  Toggle to
+                  <span className="font-bold">{isToggled ? " Individual" : " Compare"}</span>
+                </span>
+              </div>
+            </div>
+
             <CardHeader>
             <CardTitle className="text-2xl tracking-[-0.48px]">
               Resume Upload <span className="text-red-500">*</span>
             </CardTitle>
+            <CardDescription className="text-sm text-gray-600">
+            {isToggled ? " For Comparing Two Resumes" : "For Invidualized AI feedback"}
+            </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[210px] bg-[#faf2f2] border border-dashed border-black flex flex-col items-center justify-center">
                 <UploadIcon className="w-12 h-12 mb-2" />
                 <p className="font-heading text-center mb-2">
-                  Upload your resume file(s) here (up to 2 files)
+                  {isToggled ? "Upload your resume files here" : "Upload your resume file here"}
                 </p>
                 <p className="text-[15px] font-semibold mb-2">
                   English resumes in PDF and Word Docs (max upload of 2MB)
@@ -288,9 +347,25 @@ export const LandingPage = () => {
                 />
 
                 <Button variant="outline" onClick={handleUploadClick}>
-                  Choose File
+                {isToggled ? "Choose Two Files" : "Choose File"}
                 </Button>
               </div>
+
+              {uploadAttempted && (
+                <div className="mt-2 text-sm text-red-500">
+                  {isToggled ? (
+                    !selectedFile || !selectedFile2 
+                      ? "Please upload two resumes for comparison" 
+                      : null
+                  ) : (
+                    selectedFile2 
+                      ? "Individual mode only supports one resume. Toggle to Compare mode for two resumes." 
+                      : !selectedFile 
+                        ? "Please upload a resume" 
+                        : null
+                  )}
+                </div>
+              )}
 
               {selectedFile2 ? (
                 <p className="mt-2 text-sm text-gray-600">
