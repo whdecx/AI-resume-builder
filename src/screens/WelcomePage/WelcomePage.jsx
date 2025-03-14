@@ -28,6 +28,10 @@ export function WelcomePage() {
       >
         Get Started
       </Button>
+      <p className="mt-4 text-sm text-gray-500 max-w-[800px] px-4">
+        <strong>Disclaimer:</strong> Our web application currently does not support VoiceOver or other screen reader technologies. 
+        We are actively working to improve accessibility and welcome feedback on how we can enhance user experience.
+      </p>
     </div>
   );
 }

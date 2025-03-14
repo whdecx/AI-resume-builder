@@ -256,8 +256,7 @@ export const LandingPage = () => {
             Upload & Personalize Your Resume Feedback
           </h1>
           <p className="text-xl leading-5 max-w-[975px] mx-auto">
-            Upload a single resume to get AI feedback or upload two 
-            resumes to compare the feedback side by side.
+            Upload a <u><b>one</b></u> resume to get invidualized AI feedback or upload <u><b>two</b></u> resumes to compare the feedback side by side.
           </p>
         </header>
 
