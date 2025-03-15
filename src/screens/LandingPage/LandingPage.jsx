@@ -31,7 +31,6 @@ export const LandingPage = () => {
   const [additionalInfo, setAdditionalInfo] = useState('');
   const [isLoading, setIsLoading] = useState(false); // New state for loading indicator
 
-  const [isToggled, setIsToggled] = useState(false);
   const [uploadAttempted, setUploadAttempted] = useState(false);
 
   const handleFileChange = async (event) => {
@@ -109,25 +108,6 @@ export const LandingPage = () => {
       ) {
         alert("Please fill out all required fields.");
         return;
-      }
-
-      // Add resume count validation based on toggle state
-      if (isToggled) {
-        // Compare mode - needs exactly 2 files
-        if (!selectedFile || !selectedFile2) {
-          alert("Compare mode requires two resume files. Please upload both resumes.");
-          return;
-        }
-      } else {
-        // Individual mode - needs exactly 1 file
-        if (!selectedFile) {
-          alert("Please upload a resume file.");
-          return;
-        }
-        if (selectedFile2) {
-          alert("Individual mode requires only one resume file. Please toggle to Compare mode if you want to evaluate two resumes.");
-          return;
-        }
       }
 
       // Set loading state to true before starting the process
