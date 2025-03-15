@@ -133,35 +133,6 @@ export const LandingPage = () => {
       // Set loading state to true before starting the process
       setIsLoading(true);
 
-      // // First, upload the file if it hasn't been uploaded yet
-      // if (selectedFile) {
-      //   const formData = new FormData();
-      //   formData.append('file', selectedFile);
-        
-      //   const uploadResponse = await fetch('http://localhost:5001/api/upload', {
-      //     method: 'POST',
-      //     body: formData,
-      //   });
-
-      //   if (!uploadResponse.ok) {
-      //     throw new Error('File upload failed');
-      //   }
-      // }
-
-      // if (selectedFile2) {
-      //   const formData = new FormData();
-      //   formData.append('file', selectedFile2);
-        
-      //   const uploadResponse = await fetch('http://localhost:5001/api/upload', {
-      //     method: 'POST',
-      //     body: formData,
-      //   });
-
-      //   if (!uploadResponse.ok) {
-      //     throw new Error('File upload failed');
-      //   }
-      // }
-
       // Then send data to the feedback API
       const identityMap = {
         'lgbtqia': 'LGBTQIA+',
@@ -270,44 +241,17 @@ export const LandingPage = () => {
 
         <p><span className="text-red-500">*</span> <em><b>Required field</b></em></p>
         <div className="grid grid-cols-1 md:grid-cols-2 grid-rows-2 gap-8 items-stretch">
-          <Card className="flex flex-col h-full relative">
-
-            {/* Toggle button with fixed dimensions and positioning */}
-            <div className="absolute top-4 right-4 flex flex-col items-center z-10">
-              <div className="w-11 h-6 relative">
-                <button
-                  onClick={() => setIsToggled(!isToggled)}
-                  className="absolute inset-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
-                  style={{ backgroundColor: isToggled ? "#2563eb" : "#e5e7eb" }}
-                >
-                  <span
-                    className="absolute top-0.5 left-0.5 h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-200 ease-in-out"
-                    style={{ transform: isToggled ? "translateX(20px)" : "translateX(0)" }}
-                  />
-                </button>
-              </div>
-              {/* Fixed-width container for the label */}
-              <div className="w-36 text-center mt-1">
-                <span className="text-sm">
-                  Toggle to
-                  <span className="font-bold">{isToggled ? " Individual" : " Compare"}</span>
-                </span>
-              </div>
-            </div>
-
+          <Card className="flex flex-col h-full">
             <CardHeader>
             <CardTitle className="text-2xl tracking-[-0.48px]">
               Resume Upload <span className="text-red-500">*</span>
             </CardTitle>
-            <CardDescription className="text-sm text-gray-600">
-            {isToggled ? " For Comparing Two Resumes" : "For Invidualized AI feedback"}
-            </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="h-[210px] bg-[#faf2f2] border border-dashed border-black flex flex-col items-center justify-center">
                 <UploadIcon className="w-12 h-12 mb-2" />
                 <p className="font-heading text-center mb-2">
-                  {isToggled ? "Upload your resume files here" : "Upload your resume file here"}
+                  Upload your resume file(s) here (up to 2 files)
                 </p>
                 <p className="text-[15px] font-semibold mb-2">
                   English resumes in PDF and Word Docs (max upload of 2MB)
@@ -323,25 +267,9 @@ export const LandingPage = () => {
                 />
 
                 <Button variant="outline" onClick={handleUploadClick}>
-                {isToggled ? "Choose Two Files" : "Choose File"}
+                  Choose File
                 </Button>
               </div>
-
-              {uploadAttempted && (
-                <div className="mt-2 text-sm text-red-500">
-                  {isToggled ? (
-                    !selectedFile || !selectedFile2 
-                      ? "Please upload two resumes for comparison" 
-                      : null
-                  ) : (
-                    selectedFile2 
-                      ? "Individual mode only supports one resume. Toggle to Compare mode for two resumes." 
-                      : !selectedFile 
-                        ? "Please upload a resume" 
-                        : null
-                  )}
-                </div>
-              )}
 
               {selectedFile2 ? (
                 <p className="mt-2 text-sm text-gray-600">
