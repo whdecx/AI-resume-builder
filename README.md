@@ -1,15 +1,30 @@
-# TODO
-> **Requirements:**
-> Have [NodeJS](https://nodejs.org/en/) installed on your system
+# Inclusive Resume Assistant
 
-```
-npm install
-```
+**Group Members:**  
+- [Xun Cao](mailto:whdecx@cs.washington.edu)
+- [Anthony Chung](mailto:achung99@cs.washington.edu)
+- [Hayoung Jung](mailto:)
 
-```
-npm run dev
-```
+**Mentor:** [Kate Glazko](mailto:hjung10@cs.washington.edu)
 
-```
-npm run build
-```
+**Class:** [CSE482A](https://courses.cs.washington.edu/courses/cse482a/25wi/)
+
+---
+
+# **Introduction**
+TODO
+
+---
+
+# Client Input
+TODO
+
+---
+
+# Final Concept
+
+TODO
+---
+
+# Final Accessibility Audit
+TODO
