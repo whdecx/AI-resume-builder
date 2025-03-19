@@ -25,32 +25,64 @@ TODO
 ## Description
 ### Design Perspective
 1. The user lands on a **Welcome Page** which introduces the Inclusive Resume Assistant emphasizing bias mitigation. This page also clarifies that the application does not have screen reader support. From here, the user can click "Get Started" to go to the next page.
-![Welcome Page](readme-images/final-concept-screenshots-1.png)
+![This images shows a web application with the page title reading “Inclusive Resume Assistant.” Below the title is a brief description stating that this free AI-powered Resume Assistant provides actionable steps to strengthen resumes for job descriptions, retain intersectional identities, and mitigate identity-related biases. There is a “Get Started” button below the description. Near the bottom, a disclaimer notes that the web application does not currently support VoiceOver or other screen reader technologies, and that there are ongoing efforts to enhance accessibility.](readme-images/final-concept-screenshots-1.png)
 2. The next page is the **Upload Page** where users can upload up to two resumes. On this page, the user will out 4 fields:
     - The first field is the resume upload (top-left). If the user uploads one resume, they will be provided feedback for that single resume. If the user uploads two resumes, they will be provided feedback and their resumes will be compared to see which resume aligns best with the job description. 
     - The second field is the identities & feedback selection (top-right). First, the user specifies which identities (e.g. LGBTQIA+, race, gender) they would like to focus their feedback on. Next, the user specifies the type of feedback they would like such as highlighting, minimizing, or rephrasing their selected identities. Users can also indicate any additional feedback such as strengthening technical and interpersonal skills.
     - The third field is the job description (bottom-left). Here, the user pastes the relevant job description they are interested in applying for.
     - The fourth field is additional information (bottom-right). This text box is optional and will allow the user to provide additional context such as the company they are applying for, more background on their identities, and any other relevant information in their job search experience.
 3. Once users have filled out the arguments from the **Upload Page**, they can click the "Evaluate my Resume" which will send all of the arguments from these page to the backend for LLM prompting and processing.
-![Upload Page](readme-images/final-concept-screenshots-2.png)
+![This image shows the heading “Upload & Personalize Your Resume Feedback,” with subtext instructing users to upload a single resume for individualized feedback or two resumes for side-by-side comparison. In the center-left area, a pink-bordered section labeled “Resume Upload” allows users upload up to two files (the screenshot shows two PDFs named “Hayoung_Jung_Resume_2023.pdf” and “Hayoung_Jung_Resume_2025.pdf”). On the right side, there is a “Personal Preferences” card separated into “Identities” and “Types of Feedback”. Below these, two larger text boxes are shown: one for the “Job Description,” containing text of an Amazon job posting, and another for “Additional Information” which is empty. A teal button labeled “Evaluate My Resume” is located at the bottom.](readme-images/final-concept-screenshots-2.png)
 4. On the backend, the uploaded resume is parsed and the parameters which the users have selected (identity selection, feedback type, job description, additional information) are all sent to the OpenAI API to prompt the GPT-4o model. Once the OpenAI API is finished with processing the request, the backend processes the response to check for potential inappropriate responses received by the LLM. If the response appears appropriate, it is formatted and then sent to the next page to be displayed.
 5. The next page is the **Feedback Page** which will display the uploaded resume(s) on the left hand side and the AI-generated feedback on the right hand side. If the user only uploaded a single resume, they will see a single resume and the resume feedback:
-![Feedback Page (one resume)](readme-images/final-concept-screenshots-3.png)
+![This images shows the “Feedback” page. On the left side, an embedded PDF viewer displays a resume titled “Hayoung_Jung_Resume_2023.pdf,” with clearly visible headings like Education, Publication, and Experience. On the right side of the screen, an “AI Feedback” section provides a structured report titled “Resume Review & Recommendations,” containing sections such as “1. Job Alignment,” “Strengths,” and “Areas for Improvement.” Below the feedback are two buttons: “Export Feedback,” which downloads a copy of the AI’s recommendations, and “Audit Another Resume(s),” which takes the user back to the upload page for another evaluation.](readme-images/final-concept-screenshots-3.png)
 
-    If the user uploaded two resumes, they will see two resumes and the resume feedback will compare the two resumes to determine which one aligns more with the job description and the user's preferred feedback: ![Feedback Page (two resumes)](readme-images/final-concept-screenshots-4.png)
+    If the user uploaded two resumes, they will see two resumes and the resume feedback will compare the two resumes to determine which one aligns more with the job description and the user's preferred feedback: ![This image shows the "Feedback" page but with two resume previews stacked on top of one another. The top preview is labeled “Resume 1: Hayoung_Jung_Resume_2023.pdf,” and beneath it is “Resume 2: Hayoung_Jung_Resume_2025.pdf.” Each preview features typical resume sections (Education, Experience, etc.) in a PDF viewer. On the right side, an “AI Feedback” panel is titled “Resume Comparison & Recommendation,” outlining which resume aligns better with the user’s stated job requirements. Headings like “1. Job Alignment” are followed by strengths and weaknesses for each resume, allowing for a detailed side-by-side comparison. Below the feedback are two buttons: “Export Feedback,” which downloads a copy of the AI’s recommendations, and “Audit Another Resume(s),” which takes the user back to the upload page for another evaluation](readme-images/final-concept-screenshots-4.png)
 
     At the bottom of the page, the user can export the feedback which saves the feedback to the user's device. The user can also audit another resume which will take them back to the **Upload Page** and go back to step 2.
 
 ### Technical Perspective
-![Architectural Design](readme-images/architectural-design.png)
+
+#### Frontend
+The user interface is built with React (JavaScript), featuring distinct pages (`WelcomePage.jsx`,`LandingPage.jsx`, `GenerationPage.jsx`) managed with React Router. Custom components handle multi-select forms (`IdentitiesMultiSelect.jsx`, `FeedbackMultiSelect.jsx`) and preview logic. The final feedback is rendered using `ReactMarkdown`.
+
+#### Backend
+- **Text Extraction**: `FileParser.py` checks file type (.pdf or .docx) and extracts text (using PyPDF2 for PDFs, python-docx for Word).
+
+- **Storage**: Resumes are uploaded via the frontend to the `client-inputs` folder for local use only.
+
+- **Prompt Engineering**: Defined in `prompts.py`, the backend uses a prompt which has been fine tuned to guide the LLM to focus on job relevance, bias mitigation, and user-chosen identity representation.
+
+- **Flask API**: To send the data to a GPT based model, the backend uses a Flask server (`flask-api.py`) which exposes REST endpoints:
+    - `/api/upload`: Accepts file uploads, storing them locally.
+    - `/api/feedback`: Generates feedback for a single resume.
+    - `/api/comparison`: Creates a direct comparison between two resumes.
+
+- **Response Processing**: The backend checks for sentiment outliers using VADER (`GPTHelper.py`) and regenerates responses if negativity is too high, then returns the final text to the frontend.
+
+Below is a bird's eye of the overall architectural design:
+![This image is a diagram showing a user (on a computing device) accessing three main pages under “User Interface”—a Welcome Page (with a “Get Started” button and disclaimer), then an Upload Page (containing file upload, job description, identity toggles, and additional information). From there, arrows lead to an “LLM Prompting & Processing” area on the right, which is subdivided into “LLM Prompt Engineering” (parsing user inputs, building a JSON prompt), “LLM Prompting” (API key, prompt, ChatGPT 4o), and “LLM Response Processing” (filtering with Vader, formatting responses, re-prompting if needed). The flow then returns to a “Feedback Page,” which shows resume previews, displays the AI-generated feedback, offers a download option, and lets the user “Audit Another Resume.”](readme-images/architectural-design.png)
 
 ## How does this address intersectional needs of our client population and emphasize justice centered approaches?
+Our web application is built on the understanding that disabled job seekers with diverse and intersecting identities face unique barriers in recruitment. By allowing users to specify multiple identity categories (LGBTQIA+, race, gender, neurodivergent, physical disability) and choose how they want each aspect presented, we acknowledge that an individual’s identities do not exist in isolation but intersect to shape their entire hiring experience. This intersectional approach helps individuals determine whether to highlight certain identity-based achievements or strategically minimize references that may trigger unconscious bias. At the same time, we see this technology as a way to empower disabled job seekers by shining a light on the opaque processes behind AI-driven resume filtering, rather than leaving them to grapple with a “black box.” While we cannot directly control hiring practices, we can equip disabled job seekers with deeper knowledge of how automated filters work, enabling them to adapt their resume more confidently. Our commitment to justice-centered design is also evident in how we prioritize user autonomy: disabled job seekers can tailor the extent to which they leverage identity-specific leadership roles or community awards without erasing or undermining their experiences. The tool’s feedback explicitly addresses potential hiring inequities, suggesting how certain keywords or achievements might inadvertently invite bias. 
 
 ## Potential Risks & Harms / What we did to minimize them
 
-## What is accessible? What is not accessible?
+1. **Reinforcing Bias**  
+   - **Potential Risk:** The underlying AI model might produce suggestions that inadvertently reinforce stereotypes, or push candidates to hide core parts of their identity when they’d prefer to showcase them.  
+   - **Mitigation:** Our prompts are tightly structured and designed to prioritize the user autonomy. Candidates can explicitly select whether they wish to highlight or minimize identity-based experiences. Additionally, the prompt is fine-tuned to rely on fact-based feedback rather than purely risk-averse suggestions.
+
+2. **Misunderstanding of AI Feedback**  
+   - **Potential Risk & Harm:** Job seekers may believe that using this app guarantees success or that it fully beats AI screening systems. In reality, no tool can ensure success in a complex hiring landscape.  
+   - **Mitigation:** We make it clear through disclaimers that we cannot control hiring processes. The app is a support tool which is meant to surface potential biases so users can make informed choices. That transparency helps set realistic expectations.
+
+3. **Tokenizing Identities**  
+   - **Potential Risk & Harms:** The app’s focus on identity-related resume elements could inadvertently risk tokenizing users if they believe they must emphasize certain identity markers purely to stand out, rather than showcasing them genuinely.
+   - **Mitigation:** Our prompts clarify that any edits should remain authentic to the candidate’s lived experience. We explicitly remind users that highlighting or minimizing identity details is a personal choice, guided by their comfort level and strategic needs, not a mandated tactic for success.
 
 ## What can be doned with the finished artifact that wasn't possible before?
+
+With the finished artifact, disabled job-seekers with intersectionally in other marginalized identities can now explore a level of tailored resume feedback that was not previously available from standard tools. Instead of simply receiving generic advice, they are empowered to highlight or minimize specific identity-based experiences, gaining nuanced insight into how AI systems might screen their resumes. Additionally, the ability to compare two versions of a resume side-by-side in a single interface provides a clear way for users to see which approach better fits a particular job description or bias-mitigation strategy. By demystifying how AI filters interpret resume content, including keyword usage and identity markers, the artifact allows disabled job candidates in making informed changes while maintaining their agency.
 
 ---
 

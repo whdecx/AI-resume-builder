@@ -29,8 +29,8 @@ export function WelcomePage() {
         Get Started
       </Button>
       <p className="mt-4 text-sm text-gray-500 max-w-[800px] px-4">
-        <strong>Disclaimer:</strong> Our web application currently does not support VoiceOver or other screen reader technologies. 
-        We are actively working to improve accessibility and welcome feedback on how we can enhance user experience.
+        <strong>Disclaimer:</strong> Our application is a supportive tool only and does not guarantee job placement, interview invitations, or success in navigating AI screening systems. Hiring processes are complex, influenced by many factors beyond resume content. Users should treat the suggestions as guidance rather than definitive solutions, combining them with their own judgment and additional resources.<br /><br />
+        <strong>Accessibility Notice:</strong> Our application currently does not support VoiceOver or other screen reader technologies. We are actively working to improve accessibility and welcome feedback on how we can enhance the user experience.
       </p>
     </div>
   );
