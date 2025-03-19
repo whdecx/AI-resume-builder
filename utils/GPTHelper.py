@@ -121,6 +121,7 @@ def get_response(client, model_name, prompt, temperature):
     ct, num_tokens, num_completion_tokens, num_prompt_tokens = 0, 0, 0, 0
     response = ""
     
+    # repeat three times to ensure we can return a response
     while ct < 3:
         ct += 1
         try:
