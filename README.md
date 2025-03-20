@@ -25,9 +25,16 @@ Our clients are job seekers with disabilities and diverse identities. Through ou
 
 Our LOFI prototype, the Inclusive Resume Assistant, is designed to help job seekers navigate AI-driven hiring processes while retaining their identities. The interface allows users to upload their resumes, enter a job description, and select personal preferences regarding the identities and types of feedback they want to receive. Once submitted, the tool provides AI-generated feedback, highlighting potential issues such as pronoun usage, LGBTQ status, career gaps, and missing keywords. Each feedback category includes recommendations to help users optimize their resumes while considering identity-related biases in hiring. With options to export feedback or audit another resume, the tool ensures an iterative and inclusive approach, empowering job seekers to refine their applications with confidence.
 
-![A screenshot of the Inclusive Resume Assistant interface. The page includes a resume upload section, a job description input field, and personal preference options for specifying identities and types of feedback. A button labeled ‘Evaluate My Resume’ is at the bottom.](readme-images/lofi-prototype-1.png)
+| ![A screenshot of the Inclusive Resume Assistant interface. The page includes a resume upload section, a job description input field, and personal preference options for specifying identities and types of feedback. A button labeled ‘Evaluate My Resume’ is at the bottom.](readme-images/lofi-prototype-1.png)| 
+|:--:| 
+| **Lofi Prototype: Front Page** |
 
-![A screenshot of the Inclusive Resume Assistant providing AI-generated feedback on a resume. The resume is on the left side with highlighted text, while the right side lists feedback categories such as pronouns, LGBTQ status, career gaps, and missing keywords, each with recommendations. Buttons labeled ‘Export Feedback’ and ‘Audit Another Resume’ are at the bottom.](readme-images/lofi-prototype-2.png)
+| ![A screenshot of the Inclusive Resume Assistant providing AI-generated feedback on a resume. The resume is on the left side with highlighted text, while the right side lists feedback categories such as pronouns, LGBTQ status, career gaps, and missing keywords, each with recommendations. Buttons labeled ‘Export Feedback’ and ‘Audit Another Resume’ are at the bottom.](readme-images/lofi-prototype-2.png)| 
+|:--:| 
+| **Lofi Prototype: Feedback Page** |
+
+
+
 
 Through our prototype audit with clients, we uncovered several key insights. Agency over identity was a major priority, with clients valuing control over how they present their identities and appreciating the option to hide or disclose them. However, the UI’s complexity posed challenges, particularly for clients with hyperlexia, who found the interface overwhelming and difficult to navigate. Regarding identity disclosure, many clients believed that openly sharing their identities could strengthen their candidacy and make them stand out positively. Additionally, lack of transparency in job screenings emerged as a major concern, as clients felt frustrated by automated rejections without feedback and wanted more insight into how their resumes were being evaluated. These insights guided our design improvements to ensure a more inclusive and user-friendly experience.
 
