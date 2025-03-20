@@ -34,7 +34,7 @@ Through our prototype audit with clients, we uncovered several key insights. Age
 # Final Concept
 ## Description
 ### Design Perspective
-1. The user lands on a **Welcome Page** which introduces the Inclusive Resume Assistant emphasizing bias mitigation. This page also clarifies that the application does not have screen reader support. From here, the user can click "Get Started" to go to the next page.
+1. The user lands on a **Welcome Page** which introduces the Inclusive Resume Assistant emphasizing bias mitigation. This page also clarifies that the application does not guarantee job placement and does not have screen reader support. From here, the user can click "Get Started" to go to the next page.
 ![This images shows a web application with the page title reading “Inclusive Resume Assistant.” Below the title is a brief description stating that this free AI-powered Resume Assistant provides actionable steps to strengthen resumes for job descriptions, retain intersectional identities, and mitigate identity-related biases. There is a “Get Started” button below the description. Near the bottom, a disclaimer notes that the web application does not currently support VoiceOver or other screen reader technologies, and that there are ongoing efforts to enhance accessibility.](readme-images/final-concept-screenshots-1.png)
 2. The next page is the **Upload Page** where users can upload up to two resumes. On this page, the user will out 4 fields:
     - The first field is the resume upload (top-left). If the user uploads one resume, they will be provided feedback for that single resume. If the user uploads two resumes, they will be provided feedback and their resumes will be compared to see which resume aligns best with the job description. 
