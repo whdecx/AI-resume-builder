@@ -12,11 +12,11 @@
 ---
 
 # **Introduction**
-Study suggests that AI-driven resume screening tools are employed by 99% of Fortune 500 companies[^1], yet these systems often exhibit bias against disabled job seekers from underrepresented backgrounds. Many are left unsure how to present aspects of their identities—such as whether to abbreviate an organization name related to disability advocacy or rephrase a disability justice award.
+Report suggests that automated resume screening tools are employed by 99% of Fortune 500 companies[^1], yet these systems often exhibit bias against disabled job seekers from underrepresented backgrounds. Many are left unsure how to present aspects of their identities—such as whether to abbreviate an organization name related to disability advocacy or rephrase a disability justice award.
 
 Our AI-powered Inclusive Resume Assistant provides tailored feedback on resumes based on user preferences, ensuring job seekers have the guidance they need while maintaining control over how they represent themselves. By prioritizing transparency and respecting individual choice, our tool supports a wide range of user preferences and empowers disabled candidates to navigate the hiring process with confidence.
 
-[^1]: https://arxiv.org/abs/2407.20371
+[^1]: James Hu, “99 Percent of Fortune 500 Companies Use Applicant Tracking Systems,” Jobscan, 2019, https://www.jobscan.co/blog/99-percent-fortune-500-ats/.
 
 ---
 
