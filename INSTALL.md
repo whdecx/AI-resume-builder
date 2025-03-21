@@ -38,6 +38,15 @@ To install a package, you can run:
 pip install <requirement>
 ```
 
+## OpenAI API Key
+The back-end code calls the OpenAI API to evaluate the resume and generate tailored AI feedback. To do this, you need to provide an API key. In the `/utils` folder, create a `.env` file. Inside the file, please store your key as:
+
+```
+OPENAI_KEY = "insert your key here"
+```
+
+Once done, the back-end code will use this API key to call OpenAI models and generate tailored feedback! 
+
 ## Web App
 To get started with the application, you'll first need to install the dependencies with:
 ```
